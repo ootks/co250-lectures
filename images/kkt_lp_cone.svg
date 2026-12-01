@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="440" height="400" font-family="Georgia, serif">
+<defs><marker id="arr_a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L16,6 L0,12 z" fill="#859900"/></marker><marker id="arr_c" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L16,6 L0,12 z" fill="#cb4b16"/></marker><clipPath id="win"><rect x="0" y="0" width="440" height="400"/></clipPath></defs>
+<polygon points="223.5,176.5 752.1,0.3 47.3,-352.1" fill="#859900" fill-opacity="0.16" clip-path="url(#win)"/>
+<line x1="15.0" y1="352.7" x2="420.2" y2="352.7" stroke="#93a1a1" stroke-width="1.5"/>
+<text x="418.2" y="372.7" font-size="19" font-style="italic" fill="#073642" text-anchor="end">x&#8321;</text>
+<line x1="47.3" y1="385.0" x2="47.3" y2="15.0" stroke="#93a1a1" stroke-width="1.5"/>
+<text x="37.3" y="29.0" font-size="19" font-style="italic" fill="#073642" text-anchor="end">x&#8322;</text>
+<polygon points="47.3,352.7 282.2,352.7 223.5,176.5 47.3,235.2" fill="rgba(38,139,210,0.12)" stroke="#268bd2" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="135.4" y="282.2" font-size="20" font-style="italic" fill="#268bd2" text-anchor="middle">P</text>
+<text x="273.8" y="279.3" font-size="16" fill="#268bd2">3x&#8321; + x&#8322; &#8804; 12</text>
+<text x="117.8" y="199.7" font-size="16" fill="#268bd2" text-anchor="middle" transform="rotate(-18.43 117.8 199.7)">&#8722;x&#8321; + 3x&#8322; &#8804; 6</text>
+<line x1="223.5" y1="176.5" x2="350.3" y2="134.2" stroke="#859900" stroke-width="3" marker-end="url(#arr_a)"/>
+<line x1="223.5" y1="176.5" x2="181.2" y2="49.7" stroke="#859900" stroke-width="3" marker-end="url(#arr_a)"/>
+<line x1="223.5" y1="176.5" x2="265.8" y2="91.9" stroke="#cb4b16" stroke-width="3" marker-end="url(#arr_c)"/>
+<text x="356.3" y="152.2" font-size="19" font-style="italic" fill="#859900" text-anchor="middle" stroke="#fdf6e3" stroke-width="5" stroke-linejoin="round" paint-order="stroke">a&#8321;</text>
+<text x="169.2" y="57.7" font-size="19" font-style="italic" fill="#859900" text-anchor="end" stroke="#fdf6e3" stroke-width="5" stroke-linejoin="round" paint-order="stroke">a&#8322;</text>
+<text x="277.8" y="93.9" font-size="19" font-style="italic" fill="#cb4b16" stroke="#fdf6e3" stroke-width="5" stroke-linejoin="round" paint-order="stroke">c</text>
+<circle cx="223.5" cy="176.5" r="6" fill="#cb4b16" stroke="#fff" stroke-width="1.5"/>
+<text x="219.5" y="200.5" font-size="19" font-style="italic" fill="#cb4b16" text-anchor="end">v</text>
+</svg>

@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>CO 250 - Introduction to Optimization</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/reveal.min.css">
+
+  <link rel="stylesheet" href="styles/solarized.css" id="theme">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <!-- Title slide -->
+      <section>
+          <h2>Introduction to Optimization</h2>
+          <h3>CO 250</h3>
+          <br>
+          <h4>Lecture 22</h4>
+          <br>
+          <p class="centered"><a href="?view=scroll">Scroll view</a></p>
+      </section>
+
+      <section>
+          <h2>Lecture Outline</h2>
+          <ul>
+              <li>Review: Convex Functions and subgradients</li>
+              <li>The KKT Theorem</li>
+          </ul>
+      </section>
+
+      <!-- ===================== Review: convex functions (from lecture 21) ===================== -->
+      <section>
+          <section>
+              <h2>Review: Convex Functions</h2>
+          </section>
+          <section>
+              <h3>Review: Convex Functions</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <div class="theorem-box">
+                      <p><b>Definition</b></p>
+                      <p class="fs-26"> A function $f : \R^n \to \R$ is <b>convex</b> if for all $x, y \in \R^n$ and all $\lambda \in [0, 1]$, </p>
+                      <p class="fs-26">
+                        \[
+                            f(\lambda x + (1 - \lambda) y) \le \lambda f(x) + (1 - \lambda) f(y).
+                        \]</p>
+                  </div>
+                  <p class="fs-26 fragment"> Geometrically: the line segment joining any two points on the graph of $f$ lies on or above the graph. </p>
+                </div>
+                <img src="images/convex_function_chord.svg" class="fig-sm" alt="The graph of a convex function in blue, with a green chord joining the points above x and y. Above the point lambda x + (1 - lambda) y, the chord has height lambda f(x) + (1 - lambda) f(y), which is above the value of the function there." />
+              </div>
+          </section>
+          <section>
+              <h3>Review: Convex Functions</h3>
+              <p> We have three ways to show that a function $f$ is convex: </p>
+              <p class="fs-26 fragment"> <b>1. The definition.</b> Check the inequality in the definition directly. </p>
+              <div class="fragment">
+                  <p class="fs-26"> <b>2. The epigraph.</b> $f$ is convex if and only if its epigraph is a convex set: </p>
+                  <p class="fs-26">
+                    \[
+                        \text{epi}(f) = \{(x, t) \in \R^n \times \R : t \ge f(x)\}.
+                    \]</p>
+              </div>
+              <div class="fragment">
+                  <p class="fs-26"> <b>3. The second derivative.</b> A twice differentiable $f : \R \to \R$ is convex if and only if $f''(x) \ge 0$ for all $x \in \R$. </p>
+                  <p class="fs-26"> A twice continuously differentiable $f : \R^n \to \R$ is convex if and only if the eigenvalues of the Hessian $\nabla^2 f(x)$ are all nonnegative, for every $x \in \R^n$. </p>
+              </div>
+          </section>
+          <section>
+              <h3>Review: Convex Functions</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Example (the definition): $f(x) = x^2$. </p>
+                  <p class="fs-22 fragment">
+                    \[\begin{aligned}
+                    &\lambda f(x) + (1 - \lambda) f(y) - f(\lambda x + (1 - \lambda) y)\\
+                    &\qquad = \lambda x^2 + (1 - \lambda) y^2 - (\lambda x + (1 - \lambda) y)^2\\
+                    &\qquad = \lambda(1 - \lambda)(x - y)^2\\
+                    &\qquad \ge 0
+                    \end{aligned}\]</p>
+                  <p class="fs-26 fragment"> So the inequality in the definition holds, and $f$ is convex. </p>
+                </div>
+                <img src="images/convex_x_squared.svg" class="fig-sm" alt="The graph of f(x) = x squared in blue, with a green chord joining two points of the graph. A green point on the chord lies directly above an orange point on the graph." />
+              </div>
+          </section>
+          <section>
+              <h3>Review: Convex Functions</h3>
+              <div class="flexbox around">
+                <div class="text-col">
+                  <p class="fs-26"> Example (the epigraph): the piecewise linear function </p>
+                  <p class="fs-26">
+                    \[
+                        f(x) = \max\left\{-x,\ \tfrac{1}{2}x,\ 2x - 3\right\}.
+                    \]</p>
+                  <p class="fs-26 fragment">
+                    \[
+                        \text{epi}(f) = \left\{(x, t) : \begin{aligned} t &\ge -x \\ t &\ge \tfrac{1}{2}x \\ t &\ge 2x - 3 \end{aligned}\right\}
+                    \]</p>
+                  <p class="fs-26 fragment"> $\text{epi}(f)$ is a polyhedron, so it is a convex set, and $f$ is convex. </p>
+                </div>
+                <img src="images/pwl_epigraph.svg" class="fig" alt="The three lines t = -x, t = x/2 and t = 2x - 3 drawn dashed, with the region on or above all three of them shaded blue and labelled epi(f). Its lower boundary is the graph of f." />
+              </div>
+          </section>
+          <section>
+              <h3>Review: Convex Functions</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Example (the second derivative): $f(x) = e^x$. </p>
+                  <p class="fs-26 fragment">
+                    \[
+                        f'(x) = e^x, \qquad f''(x) = e^x
+                    \]</p>
+                  <div class="fragment">
+                      <p class="fs-26">
+                        \[
+                            f''(x) > 0 \quad \text{for all } x \in \R
+                        \]</p>
+                      <p class="fs-26"> So $f$ is convex. </p>
+                  </div>
+                </div>
+                <img src="images/convex_exp.svg" class="fig-sm" alt="The graph of f(x) = e to the x in blue, with a green chord joining two points of the graph. A green point on the chord lies directly above an orange point on the graph." />
+              </div>
+          </section>
+      </section>
+
+      <!-- ===================== Review: subgradients (from lecture 21) ===================== -->
+      <section>
+          <section>
+              <h2>Review: Subgradients</h2>
+          </section>
+          <section>
+              <h3>Review: Subgradients</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <div class="theorem-box">
+                      <p><b>Definition</b></p>
+                      <p class="fs-26"> Let $f : \R^n \to \R$ and $x_0 \in \R^n$. A vector $s \in \R^n$ is a <b>subgradient</b> of $f$ at $x_0$ if the affine function </p>
+                      <p class="fs-26">
+                        \[
+                            h(x) = f(x_0) + s^{\intercal}(x - x_0)
+                        \]</p>
+                      <p class="fs-26"> satisfies $h(x) \le f(x)$ for all $x \in \R^n$. </p>
+                  </div>
+                  <p class="fs-26 fragment"> So $h$ is an affine function that <b>lower bounds</b> $f$ everywhere, and <b>equals</b> $f$ at $x_0$. </p>
+                </div>
+                <img src="images/subgradient_definition.svg" class="fig-sm" alt="The graph of a convex function f in blue with a kink at the point x0. A green line h(x) = f(x0) + s-transpose (x - x0) passes through the point (x0, f(x0)), marked in orange, and lies on or below the graph of f everywhere." />
+              </div>
+          </section>
+          <section>
+              <h3>Review: Subgradients</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Example: $f(x) = |x|$ at $x_0 = 0$. </p>
+                  <div class="fragment">
+                      <p class="fs-26"> For any $c$ with $-1 \le c \le 1$: </p>
+                      <p class="fs-26">
+                        \[
+                            h(x) = f(0) + c(x - 0) = cx
+                        \]</p>
+                      <p class="fs-26">
+                        \[
+                            cx \le |x| \quad \text{for all } x \in \R
+                        \]</p>
+                  </div>
+                  <p class="fs-26 fragment"> So every $c \in [-1, 1]$ is a subgradient of $|x|$ at $x_0 = 0$. </p>
+                  <p class="fs-26 fragment"> At a point $x_0 \ne 0$, $|x|$ is differentiable, and its only subgradient is its derivative: $1$ if $x_0 > 0$, and $-1$ if $x_0 &lt; 0$. </p>
+                </div>
+                <img src="images/abs_subgradients_fan.svg" class="fig-sm" alt="The V-shaped graph of f(x) = |x| in blue, together with five green lines h(x) = cx through the origin, for c = -1, -1/2, 0, 1/2 and 1. Every one of the lines lies on or below the graph, and they all meet it at the origin, marked in orange." />
+              </div>
+          </section>
+          <section>
+              <h3>Review: Subgradients</h3>
+              <div class="theorem-box">
+                  <p><b>Theorem</b> (existence of subgradients)</p>
+                  <p class="fs-26"> Let $f : \R^n \to \R$ be a convex function. Then at every point $x_0 \in \R^n$, there is at least one subgradient of $f$ at $x_0$. </p>
+              </div>
+              <div class="fragment" style="margin-top:22px;">
+                  <div class="theorem-box">
+                      <p><b>Theorem</b> (the gradient is a subgradient)</p>
+                      <p class="fs-26"> Let $f : \R^n \to \R$ be a convex function that is differentiable at $x_0$. Then $\nabla f(x_0)$ is a subgradient of $f$ at $x_0$: </p>
+                      <p class="fs-26">
+                        \[
+                            f(x) \ge f(x_0) + \nabla f(x_0)^{\intercal}(x - x_0) \quad \text{for all } x \in \R^n.
+                        \]</p>
+                  </div>
+              </div>
+          </section>
+          <section>
+              <h3>Review: Subgradients</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Example: $f(x) = e^x$ at the point $x_0 = 0$. </p>
+                  <p class="fs-26 fragment">
+                    \[
+                        f'(x) = e^x, \qquad f'(0) = 1
+                    \]</p>
+                  <p class="fs-26 fragment">
+                    \[
+                        h(x) = f(0) + f'(0)(x - 0) = 1 + x
+                    \]</p>
+                  <p class="fs-26 fragment">
+                    \[
+                        e^x \ge 1 + x \quad \text{for all } x \in \R
+                    \]</p>
+                </div>
+                <img src="images/exp_subgradient.svg" class="fig-sm" alt="The graph of f(x) = e to the x in blue, together with the green line h(x) = 1 + x. The line touches the graph at the point (0, 1), marked in orange, and lies below the graph everywhere else." />
+              </div>
+          </section>
+      </section>
+
+      <!-- ===================== Review: finding minimizers with subgradients (from lecture 21) ===================== -->
+      <section>
+          <section>
+              <h2>Review: Finding Minimizers</h2>
+          </section>
+          <section>
+              <h3>Review: Finding Minimizers</h3>
+              <div class="theorem-box">
+                  <p><b>Theorem</b></p>
+                  <p> Let $f : \R^n \to \R$ and $x_0 \in \R^n$. If $0$ is a subgradient of $f$ at $x_0$, then $x_0$ is a minimizer of $f$: </p>
+                  <p>
+                    \[
+                        f(x) \ge f(x_0) + 0^{\intercal}(x - x_0) = f(x_0) \quad \text{for all } x \in \R^n.
+                    \]</p>
+              </div>
+              <p class="fragment"> To minimize a convex function with <b>no constraints</b>, we look for a point $x_0$ where $0$ is a subgradient. </p>
+          </section>
+          <section>
+              <h3>Review: Finding Minimizers</h3>
+              <p> Two ways to find subgradients: </p>
+              <div class="fragment">
+                  <p class="fs-26"> <b>Gradients.</b> If $f$ is convex and differentiable at $x_0$, then $\nabla f(x_0)$ is a subgradient of $f$ at $x_0$. So </p>
+                  <p class="fs-26">
+                    \[
+                        \nabla f(x_0) = 0 \quad \Longrightarrow \quad x_0 \text{ is a minimizer of } f.
+                    \]</p>
+              </div>
+              <div class="fragment">
+                  <p class="fs-26"> <b>Sums.</b> If $s_1$ is a subgradient of $f_1$ at $x_0$ and $s_2$ is a subgradient of $f_2$ at $x_0$, then </p>
+                  <p class="fs-26">
+                    \[
+                        s_1 + s_2 \text{ is a subgradient of } f_1 + f_2 \text{ at } x_0.
+                    \]</p>
+              </div>
+          </section>
+          <section>
+              <h3>Review: Finding Minimizers</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Example: $f(x) = |x + 1| + |x| + |x - 2|$. At the point $x_0 = 0$: </p>
+                  <ul>
+                      <li class="fs-26"> $s_1 = 1$ is a subgradient of $|x + 1|$. </li>
+                      <li class="fs-26 fragment"> $s_2 = 0$ is a subgradient of $|x|$. </li>
+                      <li class="fs-26 fragment"> $s_3 = -1$ is a subgradient of $|x - 2|$. </li>
+                  </ul>
+                  <p class="fs-26 fragment"> Adding these, $s_1 + s_2 + s_3 = 0$ is a subgradient of $f$ at $0$. So $x_0 = 0$ is a minimizer of $f$: </p>
+                  <p class="fs-26 fragment">
+                    \[
+                        f(x) \ge (x + 1) + 0 + (2 - x) = 3 = f(0)
+                    \]</p>
+                </div>
+                <img src="images/abs_sum_min.svg" class="fig-sm" alt="The graph of f(x) = |x + 1| + |x| + |x - 2| in blue: a piecewise linear curve with corners above x = -1, x = 0 and x = 2. The horizontal green line h(x) = 3 lies below the graph and touches it at its lowest corner (0, 3), marked in orange as the minimizer x0 = 0." />
+              </div>
+          </section>
+          <section>
+              <h3>Review: Finding Minimizers</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Example: the function $f(x, y) = x^2 + xy + y^2 - 3x$. </p>
+                  <p class="fs-24 fragment">
+                    \[
+                        \nabla^2 f = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \quad \text{eigenvalues } 1, 3 \ge 0
+                    \]</p>
+                  <div class="fragment">
+                      <p class="fs-26">
+                        \[
+                            \nabla f(x, y) = \begin{pmatrix} 2x + y - 3 \\ x + 2y \end{pmatrix}
+                        \]</p>
+                      <p class="fs-26">
+                        \[
+                            \nabla f(x, y) = 0 \iff (x, y) = (2, -1)
+                        \]</p>
+                  </div>
+                  <p class="fs-26 fragment"> Since $f$ is convex and $\nabla f(2, -1) = 0$, the point $(2, -1)$ is a minimizer of $f$, with value $f(2, -1) = -3$. </p>
+                </div>
+                <img src="images/quadratic_two_variables.svg" class="fig-sm" alt="Level curves of f(x, y) = x squared plus xy plus y squared minus 3x: nested blue ellipses, tilted with their long axis running from upper left to lower right, all centred at the minimizer (2, -1), which is marked in orange." />
+              </div>
+          </section>
+      </section>
+
+      <!-- ===================== The KKT theorem: preliminary comments ===================== -->
+      <section>
+          <section>
+              <h2>The KKT Theorem</h2>
+          </section>
+          <section>
+              <h3>Constrained Optimization</h3>
+              <p> With <b>no constraints</b>: if $0$ is a subgradient of $f$ at $x_0$, then $x_0$ is a minimizer of $f$. </p>
+              <div class="fragment">
+                  <p> Now we return to convex nonlinear programs <b>with constraints</b>: </p>
+                  <p>
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & g_i(x) \le 0 \qquad i = 1, \dots, m,
+                    \end{aligned}\]</p>
+                  <p> where $f, g_1, \dots, g_m : \R^n \to \R$ are convex. </p>
+              </div>
+              <p class="fragment"> How can we tell whether a feasible point $x_0$ is an <b>optimal solution</b>? </p>
+          </section>
+          <section>
+              <h3>Example: One dimension</h3>
+              <div class="flexbox around">
+                <div>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & a - x \le 0\\
+                                \qquad & x - b \le 0
+                    \end{aligned}\]</p>
+                  <p class="fs-26"> Here $f : \R \to \R$ is convex, and $a &lt; b$. </p>
+                  <p class="fs-26 fragment"> Clearly, either <b>(1)</b> the minimizer $x_0$ is in the <b>middle</b> of the interval, or <b>(2)</b> it is at one of the <b>endpoints</b>. </p>
+                </div>
+                <img src="images/kkt_interval.svg" class="fig" alt="The graph of a convex function f over a horizontal axis. Two points a and b are marked on the axis, the strip between them is shaded and labelled as the feasible region, and the part of the graph above the interval from a to b is drawn solid while the rest is faded." />
+              </div>
+          </section>
+          <section>
+              <h3>Example: One dimension</h3>
+              <div class="flexbox around">
+                <div>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & a - x \le 0\\
+                                \qquad & x - b \le 0
+                    \end{aligned}\]</p>
+                  <p class="fs-26"> From calculus, we expect that if $f$ is minimized in the interior of the interval (say by some $a < x < b$), then the subgradient of $f$ at $x$ should contain 0. </p>
+                </div>
+                <img src="images/kkt_interval_interior.svg" class="fig" alt="The graph of a convex function f over the interval from a to b. Its lowest point over the interval is at a point x strictly between a and b, and the tangent line there is horizontal: 0 is a subgradient at x." />
+              </div>
+          </section>
+          <section>
+              <h3>Example: One dimension</h3>
+              <div class="flexbox around">
+                <div>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & a - x \le 0\\
+                                \qquad & x - b \le 0
+                    \end{aligned}\]</p>
+                  <p class="fs-26"> If $f$ is minimized at one of the endpoints, then another way of saying that is that one of the constraints is <b>tight</b>.</p>
+                  <p class="fs-26 fragment"> If say the minimizer is $a$, then we also get some information about the subgradient of $f$ at $a$; there should be a nonnegative number that is a subgradient of $f$ at $a$.</p>
+                </div>
+                <div>
+                  <img src="images/kkt_interval_positive.svg" style="width:270px; height:auto; max-width:none; display:block; margin:6px 0;" alt="The graph of a convex function f that is increasing on the interval from a to b, so its lowest point over the interval is at a. The tangent line at a slopes upward: a positive subgradient at a." />
+                  <img src="images/kkt_interval_negative.svg" style="width:270px; height:auto; max-width:none; display:block; margin:6px 0;" alt="The graph of a convex function f whose lowest point over the interval from a to b is strictly inside the interval. The tangent line at a slopes downward: no nonnegative subgradient at a, and a is not the minimizer." />
+                </div>
+              </div>
+          </section>
+          <section>
+              <h3>Example: Linear Programming</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> If we look at a linear program, we also have studied this situation before. </p>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \max \qquad & c^{\intercal}x\\
+                    \text{s.t.} \qquad & a_1^{\intercal}x - b_1 \le 0\\
+                    & \dots\\
+                    & a_m^{\intercal}x - b_m \le 0\\
+                    \end{aligned}\]</p>
+                </div>
+                <img src="images/kkt_lp_polytope.svg" class="fig" alt="A polygon P in the plane with two of its constraints labelled. An orange arrow c starts at the corner x star where those two constraints meet and points away from P." />
+              </div>
+          </section>
+          <section>
+              <h3>Example: Linear Programming</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> We know that $x^*$ is an optimizer of this LP if and only if $c$ is in the normal cone of $x^*$ in the polyhedron. </p>
+                  <p class="fs-26"> If we let $S \subseteq \{1,\dots, m\}$ be the set of indices corresponding to constraints that are tight at $x^*$ (so that $a_i^{\intercal}x^* = b_i$ for $i \in S$), then the normal cone is </p>
+                  <p class="fs-26">
+                    \[
+                    N_{x^*} = \{\sum_{i \in S}\lambda_i a_i : \lambda_i \ge 0 \}.
+                    \]</p>
+                </div>
+                <img src="images/kkt_lp_cone_xstar.svg" class="fig" alt="The same polygon P. At the corner x star, green arrows a1 and a2 are the normals of the two constraints that are tight there, the cone they span is shaded, and the orange arrow c lies inside that cone." />
+              </div>
+          </section>
+          <section>
+              <h3>Example: Linear Programming</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Let's rewrite this in a slightly different way: let $f(x) = -c^{\intercal}x$ and $g_i(x) = a_i^{\intercal}x - b_i$, so that the linear program looks like an NLP:</p>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & g_1(x) \le 0\\
+                    & \dots\\
+                    & g_m(x) \le 0.
+                    \end{aligned}\]</p>
+                </div>
+                <img src="images/kkt_lp_cone_xstar.svg" class="fig" alt="The same polygon P. At the corner x star, green arrows a1 and a2 are the normals of the two constraints that are tight there, the cone they span is shaded, and the orange arrow c lies inside that cone." />
+              </div>
+          </section>
+          <section>
+              <h3>Example: Linear Programming</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Then $-c = \nabla f(x)$ and $a_i = \nabla g_i(x)$, and we can write the normal cone condition as saying that there exist $\lambda_1, \dots, \lambda_m \ge 0$ so that </p>
+                  <p class="fs-26">
+                    \[
+                    -\nabla f(x) = \sum_{i=1}^m \lambda_i \nabla g_i(x),
+                    \]</p>
+                  <p class="fs-26"> where each $\lambda_i$ is 0 unless $g_i(x) = 0$. </p>
+                </div>
+                <img src="images/kkt_lp_gradients.svg" class="fig" alt="The same polygon with its corner now called x. The two green arrows are labelled gradient of g1 at x and gradient of g2 at x, and the orange arrow inside the cone they span is labelled minus the gradient of f at x." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Now, let's imagine that we have a more general NLP of the form </p>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & g_1(x) \le 0\\
+                    & \dots\\
+                    & g_m(x) \le 0,
+                    \end{aligned}\]</p>
+                  <p class="fs-26"> where $f$ is convex and each $g_i$ is also convex. </p>
+                </div>
+                <img src="images/opt_nlp.svg" class="fig" alt="A lens-shaped convex region, the overlap of two discs, with a corner at its top. Its two boundary arcs are labelled g1(x) = 0 and g2(x) = 0, and the level curves of f are drawn as circular arcs across the picture." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Let's say that we have $x_0$ and we want to show that $x_0$ is an optimizer of this NLP. </p>
+                  <p class="fs-26"> The above examples suggest that we should look at </p>
+                  <ul class="fragment">
+                      <li class="fs-26"> The constraints that are tight at $x_0$. </li>
+                      <li class="fs-26"> Their (sub)gradients.</li>
+                      <li class="fs-26"> And try to express the negative of a subgradient of $f$ at $x_0$ as a nonnegative combination of these subgradients.</li>
+                  </ul>
+                </div>
+                <img src="images/opt_generic.svg" class="fig" alt="A lens-shaped convex region, the overlap of two discs, with a corner at its top, called x0. Both constraints are tight at x0. Green arrows s1 and s2 at x0 are the gradients of the two constraints, the cone they span is shaded, and an orange arrow minus p lies inside the cone." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="theorem-box">
+                  <p style="margin:10px 0;"><b>Optimality condition</b></p>
+                  <p class="fs-24" style="margin:10px 0;"> Suppose that $\bar{x}$ is feasible for an NLP (i.e. that $g_i(\bar{x}) \le 0$ for each $i$). </p>
+                  <p class="fs-24" style="margin:10px 0;"> Let $S = \{i : g_i(\bar{x}) = 0\}$ and suppose that for each $i \in S$, $s_i$ is a subgradient of $g_i$ at $\bar{x}$. </p>
+                  <p class="fs-24" style="margin:10px 0;"> Suppose further that $p$ is a subgradient of $f$ at $\bar{x}$ and that there exist nonnegative $\lambda_i$ for each $i$ in $S$ so that </p>
+                  <p class="fs-24" style="margin:10px 0;">
+                    \[
+                    p + \sum_{i \in S} \lambda_i s_i = 0.
+                    \]</p>
+                  <p class="fs-24" style="margin:10px 0;"> Then, $\bar{x}$ is an optimal solution to the NLP. </p>
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> <b>Example</b> Consider the following NLP: </p>
+                  <p class="fs-22">
+                    \[
+                    \begin{aligned}
+                    \min \qquad & f(x) = x_1^2 + x_2^2 \\
+                    \text{such that } \qquad &g_1(x) = x_1^2 + x_1x_2 + x_2^2 - 2 \le 0\\
+                    &g_2(x) = x_1 + 1 \le 0\\
+                    \end{aligned}
+                    \]</p>
+                  <p class="fs-26"> This is a convex NLP. </p>
+                  <p class="fs-26 fragment"> Consider the point $\bar{x} = (-1,0)$. Which constraints are tight for this point? <span class="fragment"> just $g_2(x) = 0$</span></p>
+                </div>
+                <img src="images/opt_ex1.svg" class="fig" alt="The level circles of f centred at the origin, the ellipse g1(x) = 0 and the vertical line g2(x) = 0. The feasible region, the part of the ellipse to the left of the line, is shaded. The point x bar = (-1, 0) lies on the line and strictly inside the ellipse, and the level circle of radius 1 touches the region there." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Note that the objective and both constraints are differentiable, so their only subgradients at $\bar{x}$ are </p>
+                  <p class="fs-26">
+                    \[
+                    p = \nabla f(\bar{x}) = \begin{pmatrix}2\bar{x}_1\\ 2\bar{x}_2\end{pmatrix} = \begin{pmatrix}-2\\0\end{pmatrix}.
+                    \]</p>
+                  <p class="fs-26">
+                    \[
+                    s_2 = \nabla g_2(\bar{x}) = \begin{pmatrix}1\\ 0\end{pmatrix}.
+                    \]</p>
+                  <p class="fs-26"> We see that if we let $\lambda_2 = 2 \ge 0$, then $p + \lambda_2 s_2 = 0$, so $(-1,0)$ is optimal for this NLP. </p>
+                </div>
+                <img src="images/opt_ex1_arrows.svg" class="fig" alt="The same picture with two arrows at x bar = (-1, 0): an orange arrow p pointing left and a shorter green arrow s2 pointing right, in exactly the opposite direction." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> <b>Example</b> Consider this NLP: </p>
+                  <p class="fs-24">
+                    \[
+                    \begin{aligned}
+                    \min \qquad & f(x)=(x_1 - 2)^2 + (x_2 - 2)^2\\
+                    \text{such that } \qquad & g(x)= |x_1| + |x_2| - 1 \le 0,
+                    \end{aligned}
+                    \]</p>
+                </div>
+                <img src="images/opt_ex2.svg" class="fig" alt="The diamond with corners (1, 0), (0, 1), (-1, 0) and (0, -1), shaded, and the level curves of f, which are circles centred at (2, 2)." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                    <p class="fs-26"> Consider the point $\bar{x} = (\frac{1}{2}, \frac{1}{2})$, and note that it satisfies the constraint. Also note that $g(\bar{x}) = 0$, so there is a tight constraint at $\bar{x}$. </p>
+                    <p class="fs-26"> The $f$ is differentiable at $\bar{x}$, so its only subgradient at $\bar{x}$ is </p>
+                    <p class="fs-24">
+                    \[
+                    p = \nabla f(\bar{x}) = \begin{pmatrix}2(\bar{x}_1 - 2)\\2(\bar{x}_2 - 2)\end{pmatrix} = \begin{pmatrix}-3\\-3\end{pmatrix}.
+                    \]</p>
+                </div>
+                <img src="images/opt_ex2_p.svg" class="fig" alt="The diamond with corners (1, 0), (0, 1), (-1, 0) and (0, -1), shaded, and the level circles of f centred at (2, 2). The point x bar = (1/2, 1/2) is the midpoint of the upper right edge, where a level circle touches the diamond. An orange arrow p at x bar points down and to the left, into the diamond." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-24"> The function $g(x)$ is differentiable at $\bar{x}$ (since it equals the differentiable function $x_1 + x_2 - 1$ near $\bar{x}$), and its only subgradient at $\bar{x}$ is </p>
+                  <p class="fs-24">
+                    \[
+                    s = \nabla g(\bar{x}) = \begin{pmatrix}1\\1\end{pmatrix}.
+                    \]</p>
+                  <div class="fragment">
+                    <p class="fs-24"> If $\lambda = 3$, then </p>
+                    <p class="fs-24">
+                    \[
+                    p + \lambda s = 0,
+                    \]</p>
+                    <p class="fs-24"> so $\bar{x}$ is a minimizer of this optimization problem. </p>
+                  </div>
+                </div>
+                <img src="images/opt_ex2_arrows.svg" class="fig" alt="The same picture with a second arrow at x bar: a green arrow s pointing up and to the right, at a right angle to the edge and in exactly the opposite direction to p." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> <b>Example</b> Consider this NLP: </p>
+                  <p class="fs-24">
+                    \[
+                    \begin{aligned}
+                    \min \qquad & f(x)=(x_1 - 3)^2 + (x_2 - 1)^2\\
+                    \text{such that } \qquad & g(x)= |x_1| + |x_2| - 1 \le 0,
+                    \end{aligned}
+                    \]</p>
+                  <p class="fs-26"> Note that the objective has changed from the previous example.</p>
+                </div>
+                <img src="images/opt_ex3.svg" class="fig" alt="The diamond with corners (1, 0), (0, 1), (-1, 0) and (0, -1), shaded, and the level curves of f, which are circles centred at (3, 1)." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                    <p class="fs-26"> Consider the point $\bar{x} = (1, 0)$, and note that it is feasible, and that $g(\bar{x}) = 0$. </p>
+                    <p class="fs-26"> $f$ is differentiable at $\bar{x}$, so its only subgradient at $\bar{x}$ is </p>
+                    <p class="fs-24">
+                    \[
+                    p = \nabla f(\bar{x}) = \begin{pmatrix}2(\bar{x}_1-3)\\2(\bar{x}_2 - 1)\end{pmatrix} = \begin{pmatrix}-4 \\ -2\end{pmatrix}.
+                    \]</p>
+                    <p class="fs-26"> $g$ is not differentiable at $\bar{x}$, what is its subgradient? </p>
+                </div>
+                <img src="images/opt_ex3_p.svg" class="fig" alt="The same diamond with the level circles of f centred at (3, 1). The point x bar = (1, 0) is the right-hand corner of the diamond, where a level circle touches it. An orange arrow p at x bar points left and slightly down." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> The function $|x_1|$ is differentiable at $x_1 = 1$, so its subgradient there is $1$. </p>
+                  <p class="fs-26"> The function $|x_2|$ is not differentiable when $x_2 = 0$, but we computed last time that its subgradients are precisely $\{s_2 : -1 \le s_2 \le 1\}$. </p>
+                </div>
+                <img src="images/abs_subgradients_fan.svg" class="fig" alt="The graph of the absolute value function with several lines through the origin of slopes between -1 and 1, all lying below the graph." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> The subgradients of $|x_1| + |x_2| - 1$ at $\begin{pmatrix}x_1\\x_2\end{pmatrix} = \begin{pmatrix}1\\0\end{pmatrix}$ are those vectors in the set </p>
+                  <p class="fs-26">
+                    \[
+                    \{\begin{pmatrix}1\\s_2\end{pmatrix} : -1\le s_2 \le 1\}.
+                    \]</p>
+                </div>
+                <img src="images/opt_ex3_fan.svg" class="fig" alt="The diamond and level circles, with a fan of green arrows at the corner x bar = (1, 0): the vectors (1, s2) for s2 between -1 and 1. Their tips lie on a vertical segment." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Is there some $s \in \{\begin{pmatrix}1\\s_2\end{pmatrix} : -1\le s_2 \le 1\}$ and $\lambda \ge 0$ so that </p>
+                  <p class="fs-26">
+                    \[
+                    p + \lambda s = 0,
+                    \]</p>
+                  <p class="fs-26"> where $p = \begin{pmatrix}-4 \\ -2\end{pmatrix}$? </p>
+                </div>
+                <img src="images/opt_ex3_question.svg" class="fig" alt="The same fan of green arrows (1, s2) at x bar, together with the orange arrow p pointing left and slightly down." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Take $\lambda = 4$, and $s = \begin{pmatrix}1\\\frac12\end{pmatrix}$, which is a valid subgradient of $|x_1|+|x_2|-1$ at $\bar{x}$, and we get that </p>
+                  <p class="fs-26">
+                    \[
+                    p + \lambda s = 0.
+                    \]</p>
+                </div>
+                <img src="images/opt_ex3_solution.svg" class="fig" alt="The same picture with one green arrow of the fan highlighted and labelled s: the vector (1, 1/2), which points in exactly the opposite direction to the orange arrow p." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <p class="fs-26"> Note that $|x| = \max \{x, -x\}$, so </p>
+              <p class="fs-22">
+                    \[
+                    |x_1| + |x_2| - 1 = \max \{x_1+x_2-1,-x_1+x_2-1,x_1-x_2-1,-x_1-x_2-1\}.
+                    \]</p>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> So, the constraint $|x_1| + |x_2| - 1 \le 0$ is equivalent to the 4 linear constraints </p>
+                  <p class="fs-26">
+                    \[
+                    \begin{aligned}
+                    x_1+x_2-1  &\le 0\\
+                    -x_1+x_2-1 &\le 0\\
+                    x_1-x_2-1  &\le 0\\
+                    -x_1-x_2-1 &\le 0
+                    \end{aligned}
+                    \]</p>
+                </div>
+                <img src="images/opt_ex3_edges.svg" class="fig" alt="The diamond with each of its four edges labelled by its linear constraint: x1 + x2 - 1 at most 0, -x1 + x2 - 1 at most 0, x1 - x2 - 1 at most 0 and -x1 - x2 - 1 at most 0. The corner x bar = (1, 0) is marked." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> At $\bar{x} = \begin{pmatrix}1\\0\end{pmatrix}$, there are two constraints active: $x_1 + x_2 - 1=0$ and $x_1 - x_2 - 1 = 0$, so the condition is that there should be $\lambda_1, \lambda_2 \ge 0$ so that </p>
+                  <p class="fs-24">
+                    \[
+                    p + \lambda_1 \begin{pmatrix}1 \\ 1\end{pmatrix} + \lambda_2 \begin{pmatrix}1 \\ -1\end{pmatrix} = 0,
+                    \]</p>
+                  <p class="fs-26"> which happens with $\lambda_1 = 3$ and $\lambda_2 = 1$. </p>
+                </div>
+                <img src="images/opt_ex3_linear.svg" class="fig" alt="The diamond and level circles. At the corner x bar = (1, 0), green arrows (1, 1) and (1, -1) are the normals of the two edges that meet there, the cone they span is shaded, and the orange arrow minus p lies inside the cone." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="theorem-box">
+                  <p style="margin:10px 0;"><b>Optimality condition</b></p>
+                  <p class="fs-22" style="margin:10px 0;"> Suppose that $\bar{x}$ is feasible for an NLP (i.e. that $g_i(\bar{x}) \le 0$ for each $i$). </p>
+                  <p class="fs-22" style="margin:10px 0;"> Let $S = \{i : g_i(\bar{x}) = 0\}$ and suppose that for each $i \in S$, $s_i$ is a subgradient of $g_i$ at $\bar{x}$. </p>
+                  <p class="fs-22" style="margin:10px 0;"> Suppose further that $p$ is a subgradient of $f$ at $\bar{x}$ and that there exist nonnegative $\lambda_i$ for each $i$ in $S$ so that </p>
+                  <p class="fs-22" style="margin:10px 0;">
+                    \[
+                    p + \sum_{i \in S} \lambda_i s_i = 0.
+                    \]</p>
+                  <p class="fs-22" style="margin:10px 0;"> Then, $\bar{x}$ is an optimal solution to the NLP. </p>
+              </div>
+              <p class="fs-26"> We will prove this using a nice reduction to linear programming. </p>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & g_1(x) \le 0\\
+                    & \dots\\
+                    & g_m(x) \le 0,
+                    \end{aligned}\]</p>
+                  <p class="fs-26"> where $f$ is convex and each $g_i$ is also convex. </p>
+                </div>
+                <img src="images/opt_nlp.svg" class="fig" alt="A lens-shaped convex region, the overlap of two discs, with a corner at its top. Its two boundary arcs are labelled g1(x) = 0 and g2(x) = 0, and the level curves of f are drawn as circular arcs across the picture." />
+              </div>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Fix $\bar{x}$, and let's suppose that $S = \{i : g_i(\bar{x}) = 0\}$. </p>
+                  <p class="fs-26"> Consider the modified NLP obtained by deleting all of the constraints that are not indexed by $S$. </p>
+                  <p class="fs-26"> If $\bar{x}$ is optimal for that optimization problem, then it's optimal for this one. So, let's just assume that all of the constraints are tight at $\bar{x}$.</p>
+                </div>
+                <img src="images/opt_proof_delete.svg" class="fig" alt="A lens-shaped convex region, the overlap of two discs, with a corner at its top, x bar. A dashed horizontal line, labelled not tight at x bar, is a third constraint that cuts off the bottom of the lens; the part it cuts off is drawn dashed." />
+              </div>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> If $S$ is empty, then the condition just says that some subgradient of $f$ is $0$, and we've already seen that implies that $\bar{x}$ is a minimizer of $f$.</p>
+                </div>
+                <img src="images/opt_proof_interior.svg" class="fig" alt="A lens-shaped convex region with a point x bar strictly inside it. The level curves of f are circles centred at x bar, so x bar minimizes f and no constraint is tight there." />
+              </div>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <div class="flexbox around">
+                <div style="max-width:240px;">
+                  <p class="fs-24">
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & g_1(x) \le 0\\
+                    & \dots\\
+                    & g_m(x) \le 0,
+                    \end{aligned}\]</p>
+                  <p class="fs-24"> where $f$ is convex and each $g_i$ is also convex. </p>
+                </div>
+                <div style="max-width:310px;">
+                  <p class="fs-24"> Let's consider yet another modification of this problem: </p>
+                  <p class="fs-24">
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & s_1^{\intercal}(x-\bar{x}) \le 0\\
+                    & \dots\\
+                    &  s_m^{\intercal}(x-\bar{x}) \le 0,
+                    \end{aligned}\]</p>
+                </div>
+                <img src="images/opt_proof_relax.svg" style="width:290px; height:auto; max-width:none;" alt="A lens-shaped convex region with a corner x bar at its top, inside a shaded wedge bounded by two straight lines through x bar." />
+              </div>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Now consider any feasible $x$ for the original problem and note that the definition of a subgradient implies that </p>
+                  <p class="fs-22">
+                    \[
+                    s_i^{\intercal}(x-\bar{x}) = s_i^{\intercal}(x-\bar{x}) + g_i(\bar{x}) \le g_i(x) \le 0,
+                    \]</p>
+                  <p class="fs-26"> where we are using the fact that $g_i(\bar{x}) = 0$ for each $i$. </p>
+                </div>
+                <img src="images/opt_linearize.svg" class="fig" alt="The graph of a convex function g that is zero at x bar, and its tangent line at x bar, labelled s transpose (x - x bar), which lies below the graph. Under the axis, the interval where g(x) is at most 0 is drawn in blue, and the longer half-line where the tangent line is at most 0 is drawn in green; the blue interval is contained in the green half-line." />
+              </div>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Note that if $\bar{x}$ is optimal for the new problem, then it is also optimal for the original one, since the feasible region for the second one is only larger.</p>
+                </div>
+                <img src="images/opt_proof_relax.svg" class="fig" alt="A lens-shaped convex region, the overlap of two discs, with a corner at its top, x bar. Two straight lines through x bar, tangent to the two arcs, bound a shaded wedge that contains the whole lens." />
+              </div>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-24"> Let's consider one more modification of the problem: </p>
+                  <p class="fs-24">
+                    \[\begin{aligned}
+                    \min \qquad & p^{\intercal}(x-\bar{x}) + f(\bar{x})\\
+                    \text{s.t.} \qquad & s_1^{\intercal}(x-\bar{x}) \le 0\\
+                    & \dots\\
+                    &  s_m^{\intercal}(x-\bar{x}) \le 0,
+                    \end{aligned}\]</p>
+                  <p class="fs-24"> If $\bar{x}$ were optimal for this problem, then it would also be optimal for the original NLP, because for all $x$, </p>
+                  <p class="fs-24">
+                    \[
+                    p^{\intercal}(x-\bar{x}) + f(\bar{x}) \le f(x)
+                    \]</p>
+                </div>
+                <img src="images/opt_affine_bound.svg" class="fig" alt="The graph of a convex function f and a straight line that touches it at the point above x bar and lies below it everywhere else. The line is labelled p transpose (x - x bar) + f(x bar)." />
+              </div>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> But now, notice that this is a linear program! </p>
+                  <p class="fs-26"> And our assumption that </p>
+                  <p class="fs-26">
+                    \[
+                    p + \sum_{i=1}^m \lambda_i s_i = 0
+                    \]</p>
+                  <p class="fs-26"> exactly says that $-p$ is in the normal cone at $\bar{x}$, so $\bar{x}$ is optimal for this linear program. </p>
+                </div>
+                <img src="images/opt_proof_lp.svg" class="fig" alt="The wedge alone. At its corner x bar, green arrows s1 and s2 are the normals of its two sides, the cone they span is shaded, and an orange arrow minus p lies inside the cone." />
+              </div>
+          </section>
+          <section>
+              <h3> Proof of Optimality Condition</h3>
+              <p> In summary, we relaxed the original NLP to a linear program and used the optimality conditions for LPs to show that $\bar{x}$ is an optimal solution to the NLP.</p>
+              <div class="flexbox around">
+                <img src="images/opt_proof_relax.svg" style="width:290px; height:auto; max-width:none;" alt="A lens-shaped convex region with a corner x bar at its top, inside a shaded wedge bounded by two straight lines through x bar." />
+                <img src="images/opt_proof_lp.svg" style="width:290px; height:auto; max-width:none;" alt="The wedge alone. At its corner x bar, green arrows s1 and s2 are the normals of its two sides, the cone they span is shaded, and an orange arrow minus p lies inside the cone." />
+              </div>
+          </section>
+          <section>
+              <h3>Optimality for Convex NLPs</h3>
+              <div class="theorem-box">
+                  <p style="margin:10px 0;"><b>Optimality condition</b></p>
+                  <p class="fs-22" style="margin:10px 0;"> Suppose that $\bar{x}$ is feasible for an NLP (i.e. that $g_i(\bar{x}) \le 0$ for each $i$). </p>
+                  <p class="fs-22" style="margin:10px 0;"> Let $S = \{i : g_i(\bar{x}) = 0\}$ and suppose that for each $i \in S$, $s_i$ is a subgradient of $g_i$ at $\bar{x}$. </p>
+                  <p class="fs-22" style="margin:10px 0;"> Suppose further that $p$ is a subgradient of $f$ at $\bar{x}$ and that there exist nonnegative $\lambda_i$ for each $i$ in $S$ so that </p>
+                  <p class="fs-22" style="margin:10px 0;">
+                    \[
+                    p + \sum_{i \in S} \lambda_i s_i = 0.
+                    \]</p>
+                  <p class="fs-22" style="margin:10px 0;"> Then, $\bar{x}$ is an optimal solution to the NLP. </p>
+              </div>
+              <p class="fs-26"> This condition is <b>sufficient</b> for optimality, but it is not necessary. The optimal solution $\bar{x}$ may not satisfy this condition. </p>
+          </section>
+          <section>
+              <h3>A Degenerate Example</h3>
+              <div class="flexbox around">
+                <div>
+                  <p class="fs-26"> <b>Example</b> Consider this NLP: </p>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \quad & f(x) = x_2\\
+                    \text{s.t.} \quad & g_1(x) = (x_1 - 1)^2 + x_2^2 - 1 \le 0\\
+                    & g_2(x) = (x_1 + 1)^2 + x_2^2 - 1 \le 0
+                    \end{aligned}\]</p>
+                </div>
+                <img src="images/slater_two_discs.svg" style="width:400px; height:auto; max-width:none;" alt="Two discs of radius 1 in the plane, one centred at (1, 0) and labelled g1(x) at most 0, the other centred at (-1, 0) and labelled g2(x) at most 0. They touch at exactly one point, the origin (0, 0), which is marked in orange." />
+              </div>
+              <div class="fragment">
+                  <p class="fs-26"> For every feasible $x$: $\ 0 \ge g_1(x) + g_2(x) = 2x_1^2 + 2x_2^2$. </p>
+                  <p class="fs-26"> So $\bar{x} = (0, 0)$ is the only feasible point, and it is the optimal solution. </p>
+              </div>
+          </section>
+          <section>
+              <h3>A Degenerate Example</h3>
+              <p class="fs-26"> Both constraints are tight at $\bar{x} = (0, 0)$. Since $f$, $g_1$ and $g_2$ are differentiable, their only subgradients at $\bar{x}$ are </p>
+              <p class="fs-24">
+                \[
+                    p = \nabla f(\bar{x}) = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \quad
+                    s_1 = \nabla g_1(\bar{x}) = \begin{pmatrix} -2 \\ 0 \end{pmatrix}, \quad
+                    s_2 = \nabla g_2(\bar{x}) = \begin{pmatrix} 2 \\ 0 \end{pmatrix}.
+                \]</p>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <div class="fragment">
+                      <p class="fs-26"> For any $\lambda_1$ and $\lambda_2$: </p>
+                      <p class="fs-26">
+                        \[
+                            p + \lambda_1 s_1 + \lambda_2 s_2 = \begin{pmatrix} 2\lambda_2 - 2\lambda_1 \\ 1 \end{pmatrix} \ne 0
+                        \]</p>
+                  </div>
+                  <p class="fs-26 fragment"> So $\bar{x}$ is optimal, but there is no first-order proof of its optimality. </p>
+                </div>
+                <img src="images/slater_two_discs_gradients.svg" style="width:400px; height:auto; max-width:none;" alt="The same two touching discs, with three arrows starting at the origin: a green arrow s1 pointing left along the x1 axis, a green arrow s2 pointing right along the x1 axis, and an orange arrow p pointing straight up along the x2 axis. Every combination of s1 and s2 lies on the x1 axis, and p does not." />
+              </div>
+          </section>
+          <section>
+              <h3>A Degenerate Example</h3>
+              <p> The issue with the previous example is that at the point $(0,0)$, the gradients of the two constraints cancel: $s_1 + s_2 = 0$. </p>
+              <p> There is a property of the constraints of an NLP which actually rules out this possibility.</p>
+              <p> <b>Definition</b> Slater's condition for an NLP is that there is a point $x$ which is <b>strictly feasible</b>, which means that $g_i(x) < 0$ for all $i$.</p>
+          </section>
+          <section>
+              <h3>Examples and Nonexamples of Slater's condition</h3>
+              <p class="fs-26"> NLPs with these constraints <b>satisfy</b> Slater's condition: </p>
+              <div class="flexbox" style="align-items:center;">
+                  <img src="images/slater_yes_discs.svg" style="width:280px; height:auto; max-width:none; margin:0;" alt="Two overlapping discs of radius 1, centred at (1/2, 0) and (-1/2, 0). The lens-shaped region where they overlap is shaded more darkly, and the point (0, 0) inside it is marked in orange." />
+                  <div>
+                      <p class="fs-24" style="margin:8px 0;"> $g_1(x) = (x_1 - \tfrac{1}{2})^2 + x_2^2 - 1 \le 0$ <br> $g_2(x) = (x_1 + \tfrac{1}{2})^2 + x_2^2 - 1 \le 0$ </p>
+                      <p class="fs-22 fragment" style="margin:8px 0;"> Strictly feasible: $x = (0, 0)$, with $g_1(x) = g_2(x) = -\tfrac{3}{4}$. </p>
+                  </div>
+              </div>
+              <div class="flexbox" style="align-items:center;">
+                  <img src="images/slater_yes_triangle.svg" style="width:280px; height:auto; max-width:none; margin:0;" alt="A shaded triangle with corners (0, 0), (3, 0) and (0, 3), bounded by the two axes and the line x1 + x2 = 3. The point (1, 1) inside it is marked in orange." />
+                  <div>
+                      <p class="fs-24" style="margin:8px 0;"> $g_1(x) = x_1 + x_2 - 3 \le 0$ <br> $g_2(x) = -x_1 \le 0$ <br> $g_3(x) = -x_2 \le 0$ </p>
+                      <p class="fs-22 fragment" style="margin:8px 0;"> Strictly feasible: $x = (1, 1)$, with every $g_i(x) = -1$. </p>
+                  </div>
+              </div>
+          </section>
+          <section>
+              <h3>Examples and Nonexamples of Slater's condition</h3>
+              <p class="fs-26"> NLPs with these constraints <b>do not satisfy</b> Slater's condition: </p>
+              <div class="flexbox" style="align-items:center;">
+                  <img src="images/slater_no_discs.svg" style="width:280px; height:auto; max-width:none; margin:0;" alt="Two discs of radius 1, centred at (1, 0) and (-1, 0), which touch at the single point (0, 0), marked in blue. No point lies inside both discs." />
+                  <div>
+                      <p class="fs-24" style="margin:8px 0;"> $g_1(x) = (x_1 - 1)^2 + x_2^2 - 1 \le 0$ <br> $g_2(x) = (x_1 + 1)^2 + x_2^2 - 1 \le 0$ </p>
+                      <p class="fs-22 fragment" style="margin:8px 0;"> No strictly feasible point: $g_1(x) + g_2(x) = 2x_1^2 + 2x_2^2 \ge 0$. </p>
+                  </div>
+              </div>
+              <div class="flexbox" style="align-items:center;">
+                  <img src="images/slater_no_line.svg" style="width:280px; height:auto; max-width:none; margin:0;" alt="The plane divided by the line x1 + x2 = 1, drawn as a thick blue line. The halfplane below the line is labelled g1 at most 0 and the halfplane above it is labelled g2 at most 0; the only points in both are the points of the line itself." />
+                  <div>
+                      <p class="fs-24" style="margin:8px 0;"> $g_1(x) = x_1 + x_2 - 1 \le 0$ <br> $g_2(x) = 1 - x_1 - x_2 \le 0$ </p>
+                      <p class="fs-22 fragment" style="margin:8px 0;"> No strictly feasible point: $g_1(x) + g_2(x) = 0$. </p>
+                  </div>
+              </div>
+          </section>
+          <section>
+              <h3>The KKT Theorem</h3>
+              <p class="fs-26"> If a convex NLP satisfies Slater's condition, then we get a necessary and sufficient condition.</p>
+              <div class="theorem-box">
+                  <p style="margin:10px 0;"><b>Theorem</b></p>
+                  <p class="fs-22" style="margin:10px 0;"> Suppose that $\min \{f(x) : g_1(x) \le 0, \dots, g_m(x) \le 0\}$ is an NLP where $f$ and each $g_i$ are convex. </p>
+                  <p class="fs-22" style="margin:10px 0;"> Suppose also that Slater's condition is satisfied (so that there is some $x$ satisfying $g_i(x) < 0$ for each $i$).</p>
+                  <p class="fs-22" style="margin:10px 0;"> Then, a feasible point $\bar{x}$ is optimal for this NLP if and only if there exists a subgradient $p$ for $f$ at $\bar{x}$, a subgradient $s_i$ for each $g_i$ at $\bar{x}$, and nonnegative $\lambda_1, \dots, \lambda_m$ so that </p>
+                  <p class="fs-22" style="margin:10px 0;">
+                    \[
+                    p + \sum_{i=1}^m \lambda_i s_i = 0,
+                    \]</p>
+                  <p class="fs-22" style="margin:10px 0;"> where $\lambda_i = 0$ unless $g_i(\bar{x}) = 0$. </p>
+              </div>
+          </section>
+          <section>
+              <h3>The KKT Theorem</h3>
+              <p class="fs-26"> If the functions are differentiable at $\bar{x}$, then the conditions simplify a little.</p>
+              <div class="theorem-box">
+                  <p style="margin:10px 0;"><b>Theorem</b></p>
+                  <p class="fs-22" style="margin:10px 0;"> Suppose that $\min \{f(x) : g_1(x) \le 0, \dots, g_m(x) \le 0\}$ is an NLP where $f$ and each $g_i$ are convex and <b>differentiable</b> at $\bar{x}$. </p>
+                  <p class="fs-22" style="margin:10px 0;"> Suppose also that Slater's condition is satisfied (so that there is some $x$ satisfying $g_i(x) < 0$ for each $i$).</p>
+                  <p class="fs-22" style="margin:10px 0;"> Then, a feasible point $\bar{x}$ is optimal for this NLP if and only if there exist nonnegative $\lambda_1, \dots, \lambda_m$ so that </p>
+                  <p class="fs-22" style="margin:10px 0;">
+                    \[
+                    \nabla f(\bar{x}) + \sum_{i=1}^m \lambda_i \nabla g_i(\bar{x}) = 0,
+                    \]</p>
+                  <p class="fs-22" style="margin:10px 0;"> where $\lambda_i = 0$ unless $g_i(\bar{x}) = 0$. </p>
+              </div>
+          </section>
+          <section>
+              <h3>The KKT Theorem</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> <b>Example</b> Consider this NLP: </p>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \quad & f(x) = x_1 + x_2\\
+                    \text{s.t.} \quad & g(x) = x_1^2 + x_2^2 - 2 \le 0
+                    \end{aligned}\]</p>
+                  <p class="fs-26 fragment"> Slater's condition is satisfied: $x = (0, 0)$ has $g(x) = -2 &lt; 0$. </p>
+                  <p class="fs-26 fragment"> So a feasible point $\bar{x}$ is optimal <b>if and only if</b> $p + \lambda s = 0$ for some $\lambda \ge 0$, with $\lambda = 0$ unless $g(\bar{x}) = 0$, where $p = \nabla f(\bar{x})$ and $s = \nabla g(\bar{x})$. </p>
+                </div>
+                <img src="images/kkt_disc_linear.svg" class="fig" alt="The disc x1 squared plus x2 squared at most 2, shaded, with the parallel level lines of f(x) = x1 + x2 drawn across the picture. The strictly feasible point (0, 0) at the centre of the disc is marked." />
+              </div>
+          </section>
+          <section>
+              <h3>The KKT Theorem</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Is $\bar{x} = (1, -1)$ optimal? It is feasible, and $g(\bar{x}) = 0$. </p>
+                  <p class="fs-24 fragment">
+                    \[
+                        p = \nabla f(\bar{x}) = \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \quad s = \nabla g(\bar{x}) = \begin{pmatrix} 2 \\ -2 \end{pmatrix}
+                    \]</p>
+                  <p class="fs-26 fragment">
+                    \[
+                        p + \lambda s = \begin{pmatrix} 1 + 2\lambda \\ 1 - 2\lambda \end{pmatrix} \ne 0 \quad \text{for every } \lambda
+                    \]</p>
+                  <p class="fs-26 fragment"> Slater's condition holds, so the theorem tells us that $(1, -1)$ is <b>not</b> optimal. </p>
+                </div>
+                <img src="images/kkt_disc_linear_not_optimal.svg" class="fig" alt="The same disc and level lines, with the point (1, -1) on the circle marked in orange. From it, an orange arrow p points up and to the right, and a green arrow s points down and to the right, at a right angle to p." />
+              </div>
+          </section>
+          <section>
+              <h3>The KKT Theorem</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> Is $\bar{x} = (-1, -1)$ optimal? It is feasible, and $g(\bar{x}) = 0$. </p>
+                  <p class="fs-24 fragment">
+                    \[
+                        p = \nabla f(\bar{x}) = \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \quad s = \nabla g(\bar{x}) = \begin{pmatrix} -2 \\ -2 \end{pmatrix}
+                    \]</p>
+                  <p class="fs-26 fragment">
+                    \[
+                        p + \tfrac{1}{2} s = 0, \qquad \lambda = \tfrac{1}{2} \ge 0
+                    \]</p>
+                  <p class="fs-26 fragment"> So $(-1, -1)$ is optimal. </p>
+                </div>
+                <img src="images/kkt_disc_linear_optimal.svg" class="fig" alt="The same disc and level lines, with the point (-1, -1) on the circle marked in orange, where one level line touches the disc. From it, an orange arrow p points up and to the right, into the disc, and a green arrow s points in exactly the opposite direction." />
+              </div>
+          </section>
+          <section>
+              <h3>The KKT Theorem</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide">
+                  <p class="fs-26"> <b>Example</b> Find the optimal solutions: </p>
+                  <p class="fs-26">
+                    \[\begin{aligned}
+                    \min \quad & f(x) = (x_1 - 2)^2 + (x_2 - 2)^2\\
+                    \text{s.t.} \quad & g(x) = x_1^2 + x_2^2 - 2 \le 0
+                    \end{aligned}\]</p>
+                  <p class="fs-26 fragment"> Slater's condition is satisfied: $x = (0, 0)$ has $g(x) = -2 &lt; 0$. </p>
+                  <div class="fragment">
+                      <p class="fs-26"> So every optimal solution $\bar{x}$ has $p + \lambda s = 0$ for some $\lambda \ge 0$, with $\lambda = 0$ unless $g(\bar{x}) = 0$, where </p>
+                      <p class="fs-24">
+                        \[
+                            p = \begin{pmatrix} 2(\bar{x}_1 - 2) \\ 2(\bar{x}_2 - 2) \end{pmatrix}, \quad s = \begin{pmatrix} 2\bar{x}_1 \\ 2\bar{x}_2 \end{pmatrix}.
+                        \]</p>
+                  </div>
+                </div>
+                <img src="images/kkt_disc_distance.svg" class="fig" alt="The disc x1 squared plus x2 squared at most 2, shaded, together with the circular level curves of f, which are centred at the point (2, 2) outside the disc. The strictly feasible point (0, 0) at the centre of the disc is marked." />
+              </div>
+          </section>
+          <section>
+              <h3>The KKT Theorem</h3>
+              <div class="flexbox around">
+                <div class="text-col-wide" style="max-width:560px;">
+                  <p class="fs-26"> If $g(\bar{x}) &lt; 0$: then $\lambda = 0$ and $p = 0$, so $\bar{x} = (2, 2)$, which is not feasible. </p>
+                  <div class="fragment">
+                      <p class="fs-26"> If $g(\bar{x}) = 0$: </p>
+                      <p class="fs-24">
+                        \[\begin{aligned}
+                        2(\bar{x}_1 - 2) + 2\lambda \bar{x}_1 &= 0\\
+                        2(\bar{x}_2 - 2) + 2\lambda \bar{x}_2 &= 0\\
+                        \bar{x}_1^2 + \bar{x}_2^2 &= 2
+                        \end{aligned}\]</p>
+                      <p class="fs-24">
+                        \[
+                            \bar{x}_1 = \bar{x}_2 = \frac{2}{1 + \lambda}, \quad (1 + \lambda)^2 = 4, \quad \lambda = 1
+                        \]</p>
+                  </div>
+                  <p class="fs-26 fragment"> So $\bar{x} = (1, 1)$ is optimal, and it is the only optimal solution. </p>
+                </div>
+                <img src="images/kkt_disc_distance_optimal.svg" class="fig-sm" alt="The same disc and circular level curves, with the point (1, 1) marked in orange where one level curve touches the disc. From it, a green arrow s points towards (2, 2), out of the disc, and an orange arrow p points in exactly the opposite direction, into the disc." />
+              </div>
+          </section>
+      </section>
+      <section>
+          <section>
+              <h2>Lagrangians</h2>
+              
+          </section>
+          <section>
+              <h3>Lagrangians</h3>
+              <p> There is another way of looking at the KKT conditions, in terms of <b>Lagrangians</b>.</p>
+              <p>For a given NLP, defined as
+                    \[\begin{aligned}
+                    \min \qquad & f(x)\\
+                    \text{s.t.} \qquad & g_1(x) \le 0\\
+                    & \dots\\
+                    & g_m(x) \le 0,
+                    \end{aligned}\]
+                    the Lagrangian is defined to be a function of $x$ and Lagrange multipliers $y:$
+                    \[
+                        \mathcal{L}(x,y) = f(x) + \sum_{i=1}^n y_i g_i(x).
+                    \]
+              </p>
+          </section>
+          <section>
+              <h3>Lagrangians</h3>
+              <p> The point of the Lagrangian is that if the $y_i$ are nonnegative, then the Lagrangian is minimized when $f$ is small, and also each $g_i$ is small.
+                \[
+                    \mathcal{L}(x,y) = f(x) + \sum_{i=1}^n y_i g_i(x).
+                \]
+              </p>
+              <p class=fragment>
+                For any fixed $y \ge 0$, imagine minimizing the Lagrangian over $x$. This corresponds to trying to make $f(x)$ small and also the $g_i$ small, and the specific values of the $y_i$ describe a trade-off between these different incentives.
+              </p>
+              <p class=fragment>
+              On the other hand, imagine for any fixed $x$, trying to maximize the Lagrangian over nonnegative values of $y$. If any $g_i(x) > 0$, then by making $y_i$ go to $\infty$, we can make the Lagrangian arbitrarily large. The only way that there is a bounded maximum is if $x$ is feasible for $\mathcal{L}(x,y)$.
+              </p>
+          </section>
+          <section>
+              <h3>Lagrangians</h3>
+              <p> A <b>saddle point</b> for the Lagrangian is a pair $(\bar{x}, \bar{y})$ so that for any $x \in \R^n$ and $y \in \R^m$ with $y \ge 0$,
+              \[
+                  \mathcal{L}(\bar{x},y) \le \mathcal{L}(\bar{x},\bar{y}) \le \mathcal{L}(x,\bar{y}).
+              \]
+              </p>
+              <div class="theorem-box">
+                  <p><b>Theorem</b></p>
+                  <p class="fs-26"> If $f$ and $g_1, \dots, g_m$ are convex functions, and there is a strictly feasible $x$ (where $g_i(x) < 0$ for each $i$), then $\bar{x}$ is optimal for the NLP if and only if there exists $\bar{y} \ge 0$ so that $(\bar{x}, \bar{y})$ is a saddle point of the Lagrangian.
+                  </p>
+                  <p class="fs-26">
+                  If furthermore, the $f$ and each $g_i$ are all differentiable, then this saddle point satisfies
+                  \[
+                  \nabla_x \mathcal{L}(\bar{x},\bar{y}) = 0
+                  \]
+                  </p>
+              </div>
+          </section>
+      </section>
+
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/reveal.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/plugin/math.min.js"></script>
+    <script>
+        Reveal.initialize({
+            history: true,
+            transition: 'linear',
+            mathjax2: {
+                config: 'TeX-AMS_HTML-full',
+                TeX: {
+                    Macros: {
+                        R: '\\mathbb{R}',
+                        Z: '\\mathbb{Z}',
+                        set: [ '\\left\\{#1 \\; ; \\; #2\\right\\}', 2 ],
+                        SO: '\\text{SO}',
+                        tr: '\\text{tr}',
+                        conv: '\\text{conv}',
+                    }
+                }
+            },
+            // There are three typesetters available
+            // RevealMath.MathJax2 (default)
+            // RevealMath.MathJax3
+            // RevealMath.KaTeX
+            //
+            // More info at https://revealjs.com/math/
+            plugins: [ RevealMath.MathJax2 ]
+        });
+    </script>
+</body>
+</html>

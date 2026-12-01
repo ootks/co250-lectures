@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300" font-family="Georgia, serif">
+<defs><marker id="arr_s" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L16,6 L0,12 z" fill="#859900"/></marker><marker id="arr_p" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L16,6 L0,12 z" fill="#cb4b16"/></marker></defs>
+<line x1="15.0" y1="150.0" x2="425.0" y2="150.0" stroke="#93a1a1" stroke-width="1.5"/>
+<text x="423.0" y="170.0" font-size="18" font-style="italic" fill="#073642" text-anchor="end">x&#8321;</text>
+<line x1="220.0" y1="279.7" x2="220.0" y2="20.3" stroke="#93a1a1" stroke-width="1.5"/>
+<text x="210.0" y="34.3" font-size="18" font-style="italic" fill="#073642" text-anchor="end">x&#8322;</text>
+<circle cx="303.7" cy="150.0" r="83.7" fill="rgba(38,139,210,0.12)" stroke="#268bd2" stroke-width="2.5"/>
+<text x="303.7" y="193.5" font-size="18" fill="#268bd2" text-anchor="middle">g&#8321;(x) &#8804; 0</text>
+<circle cx="136.3" cy="150.0" r="83.7" fill="rgba(38,139,210,0.12)" stroke="#268bd2" stroke-width="2.5"/>
+<text x="136.3" y="193.5" font-size="18" fill="#268bd2" text-anchor="middle">g&#8322;(x) &#8804; 0</text>
+<circle cx="220.0" cy="150.0" r="6" fill="#cb4b16" stroke="#fff" stroke-width="1.5"/>
+<text x="230.0" y="172.0" font-size="17" fill="#cb4b16" stroke="#fdf6e3" stroke-width="5" stroke-linejoin="round" paint-order="stroke">(0, 0)</text>
+</svg>

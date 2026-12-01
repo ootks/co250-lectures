@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" font-family="Georgia, serif">
+<defs><marker id="arr_s" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L16,6 L0,12 z" fill="#859900"/></marker><marker id="arr_p" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="12" refX="13" refY="6" orient="auto"><path d="M0,0 L16,6 L0,12 z" fill="#cb4b16"/></marker><clipPath id="win"><rect x="0" y="0" width="400" height="400"/></clipPath><clipPath id="d1"><circle cx="257.8" cy="240.5" r="115.6"/></clipPath><clipPath id="d2"><circle cx="142.2" cy="240.5" r="115.6"/></clipPath><clipPath id="above"><rect x="0" y="0" width="400" height="280.9"/></clipPath><clipPath id="below"><rect x="0" y="280.9" width="400" height="400"/></clipPath></defs>
+<circle cx="228.9" cy="-49.9" r="116.1" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="154.3" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="192.4" fill="none" stroke="#6c71c4" stroke-width="2.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="230.6" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="268.8" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="306.9" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="345.1" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="383.2" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="421.4" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<circle cx="228.9" cy="-49.9" r="459.5" fill="none" stroke="#6c71c4" stroke-width="1.2" stroke-opacity="0.75" clip-path="url(#win)"/>
+<g opacity="1"><g clip-path="url(#d2)"><circle cx="257.8" cy="240.5" r="115.6" fill="rgba(38,139,210,0.20)" stroke="#268bd2" stroke-width="5"/></g><g clip-path="url(#d1)"><circle cx="142.2" cy="240.5" r="115.6" fill="none" stroke="#268bd2" stroke-width="5"/></g></g>
+<text x="135.2" y="246.2" font-size="20" fill="#268bd2" text-anchor="end" stroke="#fdf6e3" stroke-width="5" stroke-linejoin="round" paint-order="stroke">g&#8321;(x) = 0</text>
+<text x="264.8" y="246.2" font-size="20" fill="#268bd2" stroke="#fdf6e3" stroke-width="5" stroke-linejoin="round" paint-order="stroke">g&#8322;(x) = 0</text>
+<text x="26.6" y="41.6" font-size="20" fill="#6c71c4" stroke="#fdf6e3" stroke-width="5" stroke-linejoin="round" paint-order="stroke">level curves of f</text>
+</svg>
