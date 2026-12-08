@@ -231,3 +231,42 @@ p, li, td {
 .reveal .justified-pair > * {
     margin: 0;
 }
+
+/* ---- Utility classes (factored out of per-slide inline styles) ---- */
+
+/* Flexbox alignment modifiers, composed with .flexbox */
+.flexbox.around      { align-items: center;     justify-content: space-around; }
+.flexbox.around-top  { align-items: flex-start;  justify-content: space-around; }
+.flexbox.center-h    { justify-content: center; }
+
+/* Boxed theorem / definition callout (solarized parchment panel) */
+.theorem-box {
+    border: 2px solid #93a1a1;
+    border-radius: 14px;
+    padding-left: 14px;
+    padding-right: 14px;
+    background: rgba(238, 232, 213, 0.45);
+    display: inline-block;
+}
+
+/* A column of running text set beside a figure */
+.text-col      { max-width: 430px; }
+.text-col-wide { max-width: 500px; }
+
+/* Figures: vector images shown at a fixed width, never capped by the default
+   max-width:100% that reveal.js applies to images. */
+.reveal .fig    { max-width: none; height: auto; width: 360px; }
+.reveal .fig-sm { max-width: none; height: auto; width: 330px; }
+.reveal .fig-md { max-width: none; height: auto; width: 340px; }
+
+/* Figure drawn on an opaque parchment background (e.g. when stacked in an
+   r-stack so the underlying figure does not show through). */
+.fig-bg { background: #fdf6e3; }
+
+/* Font-size helpers for slide body text */
+.fs-26 { font-size: 26px; }
+.fs-24 { font-size: 24px; }
+.fs-22 { font-size: 22px; }
+
+/* Left-aligned list (overrides the centered default used in some theorem boxes) */
+.list-left { text-align: left; }

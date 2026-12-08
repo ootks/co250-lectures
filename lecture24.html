@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>CO 250 - Introduction to Optimization</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/reveal.min.css">
+
+  <link rel="stylesheet" href="styles/solarized.css" id="theme">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <!-- Title slide -->
+      <section>
+          <h2>Introduction to Optimization</h2>
+          <h3>CO 250</h3>
+          <br>
+          <h4></h4>
+          <br>
+          <p class="centered"><a href="?view=scroll">Scroll view</a></p>
+      </section>
+      <section>
+          <h2>Lecture Outline</h2>
+          <ul>
+              <li>Gradient Descent</li>
+              <li>Gradient Descent with Nonuniform Step Sizes</li>
+          </ul>
+      </section>
+      <!-- ===================== Gradient descent ===================== -->
+      <section>
+          <section>
+              <h2>Gradient Descent</h2>
+          </section>
+          <section>
+              <h3> Gradient Descent</h3>
+              <p> Given a function $f : \R \rightarrow \R$, a step size $h > 0$ and $x_0 \in \R$, gradient descent is an iterative method that defines 
+              \[
+                  x_{i+1} = x_i - h \nabla f(x_i).
+              \]
+              </p>
+              <div class="flexbox fragment" style="align-items:center;">
+              <p>
+                This is the minimizer of a quadratic function that agrees with $f$ to first order at $x_i$:
+                \[
+                    min_{x \in \R} f(x_i) + \frac{d}{dx}f(x_i)(x - x_i) + \frac{1}{2h}(x - x_i)^2.
+                \]
+              </p>
+              <img src="images/gd_quadratic_step.svg" style="width:400px; max-width:none; height:auto;" alt="The graph of f, its tangent line at x_i drawn dashed, and the quadratic approximation, a parabola touching f at x_i. The minimizer of the parabola is x_{i+1}, the next gradient descent iterate, which lies to the left of x_i." />
+              </div>
+          </section>
+          <section>
+              <h3> Gradient Descent</h3>
+              <p> Gradient descent sometimes converges to a minimizer of $f$, and sometimes does not. </p> 
+              <div class="flexbox" style="justify-content:center; align-items:center;">
+              <img src="images/gd_abs_iterates.svg" style="width:380px; max-width:none; height:auto; margin:0;" alt="Gradient descent on f(x) = |x| with h = 1 from x_0 = 3/2. The iterates are x_1 = 1/2 and x_2 = -1/2, and then they alternate between 1/2 and -1/2 forever." />
+              <img src="images/gd_quadratic_iterates.svg" style="width:380px; max-width:none; height:auto; margin:0;" alt="Gradient descent on f(x) = x^2/4 with h = 1 from x_0 = 3. Each iterate is half the previous one, so the iterates move down the parabola towards the minimizer 0." />
+              </div>
+              <p class=fragment> When does gradient descent converge? </p>
+          </section>
+          <section>
+              <h3>Smoothness</h3>
+              <p> A twice differentiable function $f$ is <b>$L$-smooth</b> if for all $x \in \R$, $|\frac{d^2}{dx^2}f| \le L$.</p> 
+              <p class=fragment> An equivalent definition of $L$-smoothness is that for any $x, y \in \R$,
+              \[
+                \|\nabla f(x) - \nabla f(y)\| \le L |x-y|.
+              \]
+              This doesn't require that $f$ be twice differentiable (only once).
+              </p> 
+              <div class=fragment style="border:2px solid #93a1a1; border-radius:14px; padding-left:14px; padding-right:14px; background:rgba(238,232,213,0.45); display:inline-block;">
+                  <p><b>Theorem (Descent Lemma)</b></p>
+                  <p> 
+                    If a twice differentiable function $f$ is $L$-smooth, then for all $x, y \in \R$,
+                    \[
+                        f(x) \le f(y) + \frac{d}{dx}f(y)(x - y) + \frac{L}{2}(x-y)^2,
+                    \]
+                    i.e. $f$ is always below this quadratic approximation of $f$ at $y$.
+                 </p>
+              </div>
+          </section>
+          <section>
+              <h3>Gradient Descent</h3>
+              <p> The descent lemma, when applied to the result of a gradient step implies that a single step of gradient descent always decreases the function's value. </p>
+              <div class="fragment theorem-box">
+                  <p><b>Corollary </b></p>
+                  <p> 
+                    Suppose that $x_{i+1} = x_i - \frac{1}{L} \frac{d}{dx}f(x_i)$, then
+                    \[
+                        f(x_{i+1}) \le f(x_i) - \frac{1}{2L}\left(\frac{d}{dx}f(x_i)\right)^2
+                    \]
+                 </p>
+              </div>
+          </section>
+          <section>
+              <div style="border:2px solid #93a1a1; border-radius:14px; padding-left:14px; padding-right:14px; background:rgba(238,232,213,0.45); display:inline-block;">
+                  <p><b>Theorem (Gradient Descent Convergence)</b></p>
+                  <p> 
+                    Suppose that $f$ is $L$-smooth, and also it is bounded from below by $f_*$. If $x_0, x_1, x_2, \dots$ are produced by gradient descent with $h = \frac{1}{L}$, then 
+                    \[
+                        \lim_{i \rightarrow \infty} \frac{d}{dx}f(x_i) = 0.
+                    \]
+                 </p>
+              </div>
+              <p> That is, the gradient norms become arbitrarily small as $i\rightarrow \infty$. If the $x_i$ converge to a point $\bar{x}$ (which may not occur), then $\frac{d}{dx}f(\bar{x})=0$.
+              </p>
+          </section>
+          <section>
+              <h3>Convexity and Gradient Descent</h3>
+              <div style="border:2px solid #93a1a1; border-radius:14px; padding-left:14px; padding-right:14px; background:rgba(238,232,213,0.45); display:inline-block;">
+                  <p><b>Theorem (Convergence Rate for Convex Functions)</b></p>
+                  <p>
+                    Suppose that $f$ is convex and $L$-smooth, and it has a minimizer $x_*$. If $x_0, x_1, x_2, \dots$ are produced by gradient descent with $h = \frac{1}{L}$, then
+                    \[
+                        f(x_n) - f(x_*) \le \frac{L(x_0 - x_*)^2}{2n} \quad \text{for all } n \ge 1.
+                    \]
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Convexity and Gradient Descent</h3>
+              <p> Consider the function $f(x) = \alpha x^2$. For what values of $\alpha$ is this function $L$-smooth? And when is this convex?</p>
+              <p class=fragment>
+              \[
+              \frac{d^2}{dx^2}f(x) = 2 \alpha.
+              \]
+              This is at most $L$ in absolute value as long as $-\frac{L}{2} \le \alpha \le \frac{L}{2}$. It is convex if $\alpha \ge 0$.
+              </p>
+              <p class=fragment>
+                  When $0 \le \alpha \le \frac{L}{2}$, and $x \in \R$,
+                  \[
+                      x - \frac{1}{L} \nabla f(x) = \left(1-\frac{2\alpha}{L}\right)x,
+                  \]
+                  so after $k$ steps of gradient descent, the value of $x$ goes down to $\left(1-\frac{2\alpha}{L}\right)^k$, which goes to 0 as $k$ goes to $\infty$.
+              </p>
+          </section>
+          <section>
+              <h3>Convexity and Gradient Descent</h3>
+              <p> Consider the function $f(x) = x^2 + \alpha \sin(x)$. For what values of $\alpha > 0$ is this function $L$-smooth? And when is this convex?</p>
+              <p class=fragment>
+              \[
+              \frac{d^2}{dx^2}f(x) = 2 - \alpha \sin(x).
+              \]
+              The minimum value of this second derivative is $2-\alpha$ and the maximum is $2 + \alpha$. Thus, the function is $L$-smooth whenever $\alpha \le L - 2$, and it is convex whenever $\alpha \le 2$.
+              </p>
+              <p class=fragment>
+              If $\alpha = 2$, then $f$ is convex and $4$-smooth, so gradient descent with step size $h = \frac{1}{4}$ will approach the minimum value of $f$.
+              </p>
+              <p class=fragment>
+              If $\alpha = 8$, then $f$ is $10$-smooth (but not convex), so gradient descent with step size $h = \frac{1}{10}$ will have gradients going to 0.
+              </p>
+          </section>
+          <section>
+              <h3>Convexity and Gradient Descent</h3>
+              <div class="flexbox" style="justify-content:center; align-items:center;">
+              <img src="images/gd_sin_alpha2.svg" style="width:400px; max-width:none; height:auto; margin:0;" alt="Gradient descent on the convex function f(x) = x^2 + 2 sin(x) with h = 1/4 from x_0 = 3. The iterates move down the curve and settle at the minimizer." />
+              <img src="images/gd_sin_alpha8.svg" style="width:400px; max-width:none; height:auto; margin:0;" alt="Gradient descent on the non-convex function f(x) = x^2 + 8 sin(x) with h = 1/10. Started at x_0 = 5, the iterates settle at a local minimum that is not the global minimum; started at x_0 = 0, they settle at the global minimizer on the left." />
+              </div>
+          </section>
+          <section>
+              <h3>Example:</h3>
+              <p>
+              Consider the function $f(x) = \log\left(\frac{e^x + 1}{2}\right) - \frac{x}{2}$. We can get that
+              \[
+              \frac{d^2}{dx^2}f(x) = e^x /(e^x+1)^2,
+              \]
+              which is everywhere between 0 and $\frac{1}{4}$.
+              </p>
+              <div class="flexbox" style="justify-content:center; align-items:center;">
+              <img src="images/gd_softplus.svg" style="width:520px; max-width:none; height:auto; margin:0;" alt="Left: the graph of f(x) = log((e^x + 1)/2) - x/2, a symmetric curve with its lowest value 0 at x = 0, growing roughly like |x|/2 far from 0. Right: its second derivative, a bell-shaped curve that is positive everywhere and reaches its largest value 1/4 at x = 0." />
+              <img src="images/gd_softplus_iterates.svg" style="width:380px; max-width:none; height:auto; margin:0;" alt="Gradient descent on f with h = 4 from a starting point far from 0: the value f(x_i) plotted against the iteration number i. It falls in a straight line, by about 1 per step, then reaches the minimum value 0 and stays there." />
+              </div>
+              <p> Gradient descent on this function gets a linear decrease in the function value (until it reaches the minimum), which is about as slow as it can go. </p>
+          </section>
+      </section>
+
+      <!-- ===================== Multivariate gradient descent ===================== -->
+      <section>
+          <section>
+              <h2>Multivariate Gradient Descent</h2>
+          </section>
+          <section>
+              <h3>The Gradient and the Hessian</h3>
+              <p> Now suppose we have a function $f : \R^n \rightarrow \R$ of several variables $x = (x_1, \dots, x_n)$ that we want to minimize with no constraints.</p>
+              <p class=fragment> The <b>gradient</b> of $f$ at $x$ is the vector of partial derivatives of $f$:
+                \[
+                    \nabla f(x) = \begin{pmatrix} \frac{\partial f}{\partial x_1}(x) \\ \vdots \\ \frac{\partial f}{\partial x_n}(x) \end{pmatrix}.
+                \]
+              </p>
+              <p class=fragment> The gradient plays the role of the derivative $\frac{d}{dx}f(x)$. When $n = 1$, it is exactly the derivative.</p>
+          </section>
+          <section>
+              <h3>The Gradient and the Hessian</h3>
+              <p> The <b>Hessian</b> of $f$ at $x$ is the $n \times n$ matrix of second partial derivatives of $f$:
+                \[
+                    \nabla^2 f(x) = \begin{pmatrix}
+                        \frac{\partial^2 f}{\partial x_1 \partial x_1}(x) & \cdots & \frac{\partial^2 f}{\partial x_1 \partial x_n}(x) \\
+                        \vdots & \ddots & \vdots \\
+                        \frac{\partial^2 f}{\partial x_n \partial x_1}(x) & \cdots & \frac{\partial^2 f}{\partial x_n \partial x_n}(x)
+                    \end{pmatrix}.
+                \]
+              </p>
+              <p class=fragment> The Hessian plays the role of the second derivative $\frac{d^2}{dx^2}f(x)$.</p>
+              <p class=fragment> If the second partial derivatives of $f$ are continuous, then $\nabla^2 f(x)$ is a symmetric matrix, so all of its eigenvalues are real numbers. We will assume this from now on.</p>
+          </section>
+          <section>
+              <h3>The Gradient and the Hessian</h3>
+              <p> <b>Example:</b> $f(x_1, x_2) = x_1^2 + 2x_2^2 + \sin(x_1)$.</p>
+              <p class=fragment>
+                \[
+                    \nabla f(x) = \begin{pmatrix} 2x_1 + \cos(x_1) \\ 4x_2 \end{pmatrix}
+                \]
+              </p>
+              <p class=fragment>
+                \[
+                    \nabla^2 f(x) = \begin{pmatrix} 2 - \sin(x_1) & 0 \\ 0 & 4 \end{pmatrix}
+                \]
+              </p>
+          </section>
+          <section>
+              <h3>The Gradient and the Hessian</h3>
+              <div class="flexbox" style="align-items:center;">
+              <div class="text-col-wide">
+              <p> To show $f$ is <b>convex</b>: show every eigenvalue of $\nabla^2 f(x)$ is at least $0$, for all $x$.</p>
+              <p class=fragment> To show $f$ is <b>$L$-smooth</b>: show every eigenvalue of $\nabla^2 f(x)$ is at most $L$, for all $x$.</p>
+              <div class=fragment>
+              <p> The Hessian is diagonal, so its eigenvalues are
+                \[
+                    2 - \sin(x_1) \quad \text{and} \quad 4.
+                \]
+              </p>
+              <p>
+                \[
+                    1 \le 2 - \sin(x_1) \le 3
+                \]
+              </p>
+              </div>
+              <p class=fragment> All eigenvalues are between $1$ and $4$, so $f$ is convex and $4$-smooth.</p>
+              </div>
+              <img src="images/gd_sin_hessian_eigenvalues.svg" style="width:420px; max-width:none; height:auto; margin:0;" alt="The two eigenvalues of the Hessian of f(x) = x1^2 + 2 x2^2 + sin(x1) plotted against x1. One is the constant 4. The other, 2 - sin(x1), oscillates between 1 and 3. Both stay above 0 and at most 4." />
+              </div>
+          </section>
+          <section>
+              <h3>The Gradient and the Hessian</h3>
+              <p> Fix some number $L$. We will say that $f : \R^n \rightarrow \R$ is <b>$L$-smooth</b> if every eigenvalue of the Hessian $\nabla^2 f(x)$ is at most $L$ for all $x \in \R^n$.</p>
+              <p class=fragment> When $n = 1$, the Hessian is the $1 \times 1$ matrix $\begin{pmatrix}\frac{d^2}{dx^2}f(x)\end{pmatrix}$, whose only eigenvalue is $\frac{d^2}{dx^2}f(x)$, so this agrees with our earlier definition.</p>
+          </section>
+          <section>
+              <h3>The Gradient and the Hessian</h3>
+              <p>
+                <b>Examples:</b>
+              </p>
+              <ul>
+                <li class=fragment> If $A$ is a symmetric matrix, the function $\frac{1}{2}x^{\top}Ax$ has constant Hessian $A$, so it is $L$-smooth for $L = \lambda_{\max}(A)$. </li>
+                <li class=fragment> The function $\sin(x_1) + \cos(x_2)$ has Hessian $\begin{pmatrix} -\sin(x_1) & 0 \\ 0 & -\cos(x_2)\end{pmatrix}$, whose eigenvalues $-\sin(x_1)$ and $-\cos(x_2)$ are at most 1, so it is 1-smooth. </li>
+                <li class=fragment> The function $x_1^4 + x_2^2$ has Hessian $\begin{pmatrix} 12x_1^2 & 0 \\ 0 & 2\end{pmatrix}$, whose eigenvalue $12x_1^2$ is unbounded. It is not $L$-smooth for any $L$. </li>
+              </ul>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> The gradient descent algorithm has a fixed parameter $h$ and defines a sequence of points $x^{(0)}, x^{(1)}, x^{(2)}, \dots$ in $\R^n$ by
+                \[
+                    x^{(i+1)} = x^{(i)} - h \nabla f(x^{(i)}),
+                \]
+                for $x^{(0)}$ arbitrary and $i = 0, 1, 2, \dots$
+              </p>
+              <p class=fragment> We write $x^{(i)}$ for the $i$-th point of the sequence, since $x_i$ now denotes the $i$-th coordinate of $x$.</p>
+              <p class=fragment> Each theorem about gradient descent in one dimension has a multivariate analogue: replace $\frac{d}{dx}f$ by $\nabla f$, products by dot products, and squares by squared lengths $\|v\|^2 = v_1^2 + \dots + v_n^2$.</p>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <div style="border:2px solid #93a1a1; border-radius:14px; padding-left:14px; padding-right:14px; background:rgba(238,232,213,0.45); display:inline-block;">
+                  <p><b>Theorem (Descent Lemma)</b></p>
+                  <p>
+                    If a function $f : \R^n \rightarrow \R$ is $L$-smooth, then for all $x, y \in \R^n$,
+                    \[
+                    f(x) \le f(y) + \nabla f(y)^{\top}(x - y) + \frac{L}{2}\|x-y\|^2.
+                    \]
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <div style="border:2px solid #93a1a1; border-radius:14px; padding-left:14px; padding-right:14px; background:rgba(238,232,213,0.45); display:inline-block;">
+                  <p><b>Theorem (Gradient Descent Convergence)</b></p>
+                  <p>
+                    Suppose that a function $f : \R^n \rightarrow \R$ satisfies, for all $x, y \in \R^n$,
+                    \[
+                        f(x) \le f(y) + \nabla f(y)^{\top}(x - y) + \frac{L}{2}\|x-y\|^2,
+                    \]
+                    and we fix any $x^{(0)}$ and let $x^{(i+1)} = x^{(i)} - h \nabla f(x^{(i)})$ with $h = \frac{1}{L}$. Then
+                    \[
+                    \sum_{k=0}^{T-1}\|\nabla f(x^{(k)})\|^2 \le 2L(f(x^{(0)}) - f(x^{(T)})).
+                    \]
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <div style="border:2px solid #93a1a1; border-radius:14px; padding-left:14px; padding-right:14px; background:rgba(238,232,213,0.45); display:inline-block;">
+                  <p><b>Theorem (Gradient Descent Convergence II)</b></p>
+                  <p>
+                    Suppose that $f : \R^n \rightarrow \R$ is $L$-smooth, and it also has a minimizer $x^*$. If $x^{(0)}, x^{(1)}, x^{(2)}, \dots$ are produced by gradient descent with $h = \frac{1}{L}$, then
+                    \[
+                        \lim_{i \rightarrow \infty} \nabla f(x^{(i)}) = 0.
+                    \]
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <div style="border:2px solid #93a1a1; border-radius:14px; padding-left:14px; padding-right:14px; background:rgba(238,232,213,0.45); display:inline-block;">
+                  <p><b>Theorem (Convergence Rate for Convex Functions)</b></p>
+                  <p>
+                    Suppose that $f : \R^n \rightarrow \R$ is convex and $L$-smooth, and it has a minimizer $x^*$. If $x^{(0)}, x^{(1)}, x^{(2)}, \dots$ are produced by gradient descent with $h = \frac{1}{L}$, then
+                    \[
+                        f(x^{(n)}) - f(x^*) \le \frac{L\|x^{(0)} - x^*\|^2}{2n} \quad \text{for all } n \ge 1.
+                    \]
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> As an example, let's take the quadratic function $f(x_1, x_2) = x_1^2 + x_1x_2 + x_2^2$.</p>
+              <p class=fragment>
+                \[
+                    \nabla f(x) = \begin{pmatrix} 2x_1 + x_2 \\ x_1 + 2x_2 \end{pmatrix}, \qquad
+                    \nabla^2 f(x) = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}
+                \]
+              </p>
+              <p class=fragment>
+                \[
+                    \det\begin{pmatrix} 2 - \lambda & 1 \\ 1 & 2 - \lambda \end{pmatrix} = (2-\lambda)^2 - 1 = (\lambda - 1)(\lambda - 3)
+                \]
+              </p>
+              <p class=fragment> The eigenvalues are $1$ and $3$, so $f$ is convex and $3$-smooth. We take $L = 3$ and $h = \frac{1}{3}$.</p>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> $f(x_1, x_2) = x_1^2 + x_1x_2 + x_2^2$, $h = \frac{1}{3}$.</p>
+              <p class=fragment>
+                \[
+                    x^{(i+1)} = x^{(i)} - \frac{1}{3}\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}x^{(i)} = \frac{1}{3}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}x^{(i)}
+                \]
+              </p>
+              <p class=fragment> Starting from $x^{(0)} = \begin{pmatrix} 3 \\ 0 \end{pmatrix}$:
+                \[
+                    x^{(1)} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}, \quad
+                    x^{(2)} = \frac{2}{3}\begin{pmatrix} 1 \\ -1 \end{pmatrix}, \quad
+                    \dots, \quad
+                    x^{(i)} = \left(\frac{2}{3}\right)^{i-1}\begin{pmatrix} 1 \\ -1 \end{pmatrix}
+                \]
+              </p>
+              <p class=fragment>
+                \[
+                    \lim_{i \rightarrow \infty} x^{(i)} = \begin{pmatrix} 0 \\ 0 \end{pmatrix},
+                \]
+                which is the minimizer of $f$.
+              </p>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> A stranger example: $f(x_1, x_2) = \|x\| = \sqrt{x_1^2 + x_2^2}$, the multivariate analogue of $|x|$.</p>
+              <p class=fragment> For $x \neq 0$,
+                \[
+                    \nabla f(x) = \frac{1}{\|x\|}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}, \qquad
+                    \nabla^2 f(x) = \frac{1}{\|x\|^3}\begin{pmatrix} x_2^2 & -x_1x_2 \\ -x_1x_2 & x_1^2 \end{pmatrix}
+                \]
+              </p>
+              <p class=fragment> The eigenvalues of $\nabla^2 f(x)$ are $0$ and $\frac{1}{\|x\|}$, which is unbounded as $x$ approaches $0$. This function is not $L$-smooth for any $L$.</p>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> $f(x_1, x_2) = \|x\|$, with any $h > 0$.</p>
+              <p class=fragment>
+                \[
+                    x^{(i+1)} = x^{(i)} - \frac{h}{\|x^{(i)}\|}x^{(i)} = \left(1 - \frac{h}{\|x^{(i)}\|}\right)x^{(i)}
+                \]
+              </p>
+              <p class=fragment> Starting from any $x^{(0)}$ with $\|x^{(0)}\| = \frac{h}{2}$:
+                \[
+                    x^{(1)} = (1 - 2)x^{(0)} = -x^{(0)}, \qquad x^{(2)} = -x^{(1)} = x^{(0)}, \quad \dots
+                \]
+              </p>
+              <p class=fragment> We cycle, just as we did for $|x|$.</p>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> Another example: $f(x_1, x_2) = x_1^2 + x_2^2 + \sin(x_1 + x_2)$.</p>
+              <p class=fragment>
+                \[
+                    \nabla f(x) = \begin{pmatrix} 2x_1 + \cos(x_1 + x_2) \\ 2x_2 + \cos(x_1 + x_2) \end{pmatrix}
+                \]
+              </p>
+              <p class=fragment>
+                \[
+                    \nabla^2 f(x) = \begin{pmatrix} 2 - \sin(x_1 + x_2) & -\sin(x_1 + x_2) \\ -\sin(x_1 + x_2) & 2 - \sin(x_1 + x_2) \end{pmatrix}
+                \]
+              </p>
+              <p class=fragment> The eigenvalues of $\begin{pmatrix} a & b \\ b & a \end{pmatrix}$ are $a + b$ and $a - b$, so the eigenvalues of $\nabla^2 f(x)$ are
+                \[
+                    2 - 2\sin(x_1 + x_2) \quad \text{and} \quad 2.
+                \]
+              </p>
+              <p class=fragment> These are always between $0$ and $4$, so $f$ is convex and $4$-smooth. We take $L = 4$ and $h = \frac{1}{4}$.</p>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> $f(x_1, x_2) = x_1^2 + x_2^2 + \sin(x_1 + x_2)$, $h = \frac{1}{4}$, $x^{(0)} = (2, -1)$.</p>
+              <p>
+                \[
+                    \begin{array}{c|ccc}
+                        i & x^{(i)} & \nabla f(x^{(i)}) & f(x^{(i)}) \\ \hline
+                        0 & (2, -1) & (4.5403, -1.4597) & 5.8415 \\
+                        1 & (0.8649, -0.6351) & (2.7035, -0.2965) & 1.3792 \\
+                        2 & (0.1890, -0.5610) & (1.3097, -0.1903) & -0.0130 \\
+                        3 & (-0.1384, -0.5134) & (0.5182, -0.2318) & -0.3239 \\
+                        4 & (-0.2679, -0.4554) & (0.2137, -0.1613) & -0.3827 \\
+                        5 & (-0.3214, -0.4151) & (0.0981, -0.0894) & -0.3961 \\
+                        6 & (-0.3459, -0.3928) & (0.0476, -0.0462) & -0.3994
+                    \end{array}
+                \]
+              </p>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> A non-convex example: $f(x_1, x_2) = \sin(x_1) + \cos(x_2)$.</p>
+              <p class=fragment>
+                \[
+                    \nabla f(x) = \begin{pmatrix} \cos(x_1) \\ -\sin(x_2) \end{pmatrix}, \qquad
+                    \nabla^2 f(x) = \begin{pmatrix} -\sin(x_1) & 0 \\ 0 & -\cos(x_2) \end{pmatrix}
+                \]
+              </p>
+              <p class=fragment> The eigenvalues are $-\sin(x_1)$ and $-\cos(x_2)$, which are between $-1$ and $1$. So $f$ is $1$-smooth, but it is not convex. We take $L = 1$ and $h = 1$.</p>
+              <p class=fragment> Since $f$ has a minimizer (its smallest value is $-2$), the gradients $\nabla f(x^{(i)})$ must converge to $0$.</p>
+          </section>
+          <section>
+              <h3>Multivariate Gradient Descent</h3>
+              <p> $f(x_1, x_2) = \sin(x_1) + \cos(x_2)$, $h = 1$, $x^{(0)} = (0, 1)$.</p>
+              <p>
+                \[
+                    \begin{array}{c|ccc}
+                        i & x^{(i)} & \nabla f(x^{(i)}) & f(x^{(i)}) \\ \hline
+                        0 & (0, 1) & (1, -0.8415) & 0.5403 \\
+                        1 & (-1, 1.8415) & (0.5403, -0.9636) & -1.1089 \\
+                        2 & (-1.5403, 2.8051) & (0.0305, -0.3302) & -1.9434 \\
+                        3 & (-1.5708, 3.1353) & (0.0000, -0.0063) & -2.0000 \\
+                        4 & (-1.5708, 3.1416) & (0.0000, 0.0000) & -2.0000
+                    \end{array}
+                \]
+              </p>
+              <p class=fragment> The sequence approaches $(-\frac{\pi}{2}, \pi)$, which is a minimizer of $f$.</p>
+          </section>
+      </section>
+
+      <!-- ===================== Nonuniform step sizes ===================== -->
+      <section>
+          <section>
+              <h2>Nonuniform Step Sizes</h2>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p> We have seen that for a function like $f(x) = |x|$, gradient descent does not converge for any $h > 0$. What if we choose step sizes that change over time? </p>
+              <div class=fragment>
+              <p> Fix step sizes $h_0, h_1, h_2, \dots > 0$. Gradient descent with nonconstant step sizes starts at any $x^{(0)}$ and defines</p>
+              <p>
+                \[
+                    x^{(i+1)} = x^{(i)} - h_i \nabla f(x^{(i)}).
+                \]
+              </p>
+              </div>
+              <p class=fragment> This could also work if we replace the gradients with subgradients, but we won't go into those details right now.</p>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <div class="flexbox" style="align-items:center;">
+              <div class="text-col-wide">
+              <p> A function $f : \R^n \rightarrow \R$ is <b>$G$-Lipschitz</b> if for all $x, y \in \R^n$,
+                \[
+                    |f(x) - f(y)| \le G\|x - y\|.
+                \]
+              </p>
+              <p class=fragment> For example, if $n = 1$ and $|\frac{d}{dx}f| \le G$ everywhere, then $f$ is $G$-Lipschitz.</p>
+              <p class=fragment> The function $x^2$ is not $G$-Lipschitz for any $G$.</p>
+              </div>
+              <img class="fragment" src="images/gd_abs_smoothed.svg" style="width:380px; max-width:none; height:auto; margin:0;" alt="Left: the graph of |x| with its corner rounded off. Right: its derivative, which stays between -1 and 1, so the function is 1-Lipschitz." />
+              </div>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <div class="theorem-box">
+                  <p><b>Lemma</b></p>
+                  <p> If $f : \R^n \rightarrow \R$ is convex, $G$-Lipschitz and differentiable at $x_0$, then $\|\nabla f(x_0)\| \le G$.</p>
+              </div>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <div class="theorem-box">
+                  <p><b>Theorem (Gradient Descent with Nonuniform Step Sizes)</b></p>
+                  <p>
+                    Suppose that $f : \R^n \rightarrow \R$ is convex, differentiable and $G$-Lipschitz, and it has a minimizer $x^*$. Let $x^{(0)}$ be arbitrary, and let $x^{(i+1)} = x^{(i)} - h_i \nabla f(x^{(i)})$ with $h_i > 0$. Then for all $T \ge 1$,
+                    \[
+                        \min_{0 \le i < T} f(x^{(i)}) - f(x^*) \le \frac{\|x^{(0)} - x^*\|^2 + G^2\sum_{i=0}^{T-1} h_i^2}{2\sum_{i=0}^{T-1} h_i}.
+                    \]
+                  </p>
+              </div>
+              <p> In particular, if $\sum_{i=0}^{\infty} h_i^2 < \infty$ and $\sum_{i=0}^{T-1} h_i = \infty$, then $\liminf_{i\rightarrow \infty}f(x^{(i)}) = f(x^*)$.
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p><b>Proof</b></p>
+              <p>
+                We would like to find an upper bound on the following quantity:
+                \[
+                    \|x^{(i+1)} - x^*\|^2 = \|x^{(i)} - h_i \nabla f(x^{(i)}) - x^*\|^2
+                \]
+              </p>
+              <p class=fragment>
+                \[
+                    = \|x^{(i)} - x^*\|^2 - 2h_i \nabla f(x^{(i)})^{\top}(x^{(i)} - x^*) + h_i^2\|\nabla f(x^{(i)})\|^2
+                \]
+                This first term is the previous distance to the optimum, the second is a linear approximation of $f(x^{(i)}) - f(x^*)$, and the third is an error term that needs to go to 0.
+              </p>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p>
+              We want to bound
+                \[
+                    \|x^{(i+1)} - x^*\|^2 = \|x^{(i)} - x^*\|^2 - 2h_i \nabla f(x^{(i)})^{\top}(x^{(i)} - x^*) + h_i^2\|\nabla f(x^{(i)})\|^2
+                \]
+              </p>
+              <div class=fragment>
+              <p>
+              We'll use the bounds
+                \[
+                    \nabla f(x^{(i)})^{\top}(x^{(i)} - x^*) \ge f(x^{(i)}) - f(x^*),
+                \]
+                \[
+                    \|\nabla f(x^{(i)})\| \le G,
+                \]
+                to get
+              </p>
+              </div>
+              <p class=fragment>
+                \[
+                    \|x^{(i+1)} - x^*\|^2 \le \|x^{(i)} - x^*\|^2 - 2h_i\left(f(x^{(i)}) - f(x^*)\right) + h_i^2 G^2
+                \]
+              </p>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p> 
+                  Rearranging the last inequality gives 
+                \[
+                    2h_i\left(f(x^{(i)}) - f(x^*)\right) \le \|x^{(i)} - x^*\|^2 - \|x^{(i+1)} - x^*\|^2 + h_i^2 G^2,
+                \]
+                and summing over all $i$ results in 
+              </p>
+              <p>
+                \[
+                    2\sum_{i=0}^{T-1} h_i\left(f(x^{(i)}) - f(x^*)\right) \le \|x^{(0)} - x^*\|^2 - \|x^{(T)} - x^*\|^2 + G^2\sum_{i=0}^{T-1} h_i^2
+                \]
+                \[
+                    \le \|x^{(0)} - x^*\|^2 + G^2\sum_{i=0}^{T-1} h_i^2
+                \]
+              </p>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p>
+                  We have seen that 
+                \[
+                \frac{1}{\sum_{i=0}^{T-1} h_i}\sum_{i=0}^{T-1} h_i\left(f(x^{(i)}) - f(x^*)\right)\le \frac{\|x^{(0)} - x^*\|^2 + G^2\sum_{i=0}^{T-1} h_i^2}{2\sum_{i=0}^{T-1} h_i}
+                \]
+              </p>
+              <p class=fragment>
+              Note that the left side is a weighted average of the values of $f(x^{(i)})-f(x^*)$, so it is at least the minimum such value:
+                \[
+                \min_{0 \le i < T}f(x^{(i)}) - f(x^*)\le \frac{\|x^{(0)} - x^*\|^2 + G^2\sum_{i=0}^{T-1} h_i^2}{2\sum_{i=0}^{T-1} h_i}
+                \]
+              </p>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <div class="flexbox" style="align-items:center;">
+              <div class="text-col-wide">
+              <p> Constant step size $h_i = h$, and $R = \|x^{(0)} - x^*\|$:
+                \[
+                    \min_{0 \le i < T} f(x^{(i)}) - f(x^*) \le \frac{R^2}{2Th} + \frac{G^2 h}{2}.
+                \]
+              </p>
+              <p class=fragment> The second term does not go to $0$ as $T \rightarrow \infty$.</p>
+              <p class=fragment> For $f(x) = \sqrt{x^2 + 0.01}$ with $G = 1$ and $x^{(0)} = 2.4$, the step size $h = 1$ stalls at about $0.32$ above the minimum value, while $h_i = \frac{1}{\sqrt{i+1}}$ keeps going down.</p>
+              </div>
+              <img src="images/gd_subgradient_abs_steps.svg" style="width:440px; max-width:none; height:auto; margin:0;" alt="For f(x) = sqrt(x^2 + 0.01) started at 2.4, the best value of f minus its minimum found so far against the iteration number. With step size 1 it stalls at about 0.32. With step sizes 1 over the square root of i+1 it keeps decreasing towards 0." />
+              </div>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p> If $T$ is known in advance, take $h_i = \frac{R}{G\sqrt{T}}$:
+                \[
+                    \min_{0 \le i < T} f(x^{(i)}) - f(x^*) \le \frac{RG}{2\sqrt{T}} + \frac{RG}{2\sqrt{T}} = \frac{RG}{\sqrt{T}}.
+                \]
+              </p>
+              <div class=fragment>
+              <p> If not, take $h_i = \frac{R}{G\sqrt{i+1}}$. For $T \ge 2$,
+                \[
+                    \sum_{i=0}^{T-1} h_i^2 \le \frac{R^2}{G^2}(1 + \ln T), \qquad \sum_{i=0}^{T-1} h_i \ge \frac{R}{G}\sqrt{T},
+                \]
+              </p>
+              <p>
+                \[
+                    \min_{0 \le i < T} f(x^{(i)}) - f(x^*) \le \frac{RG(2 + \ln T)}{2\sqrt{T}}.
+                \]
+              </p>
+              </div>
+              <p class=fragment> More generally, the bound goes to $0$ whenever $h_i \rightarrow 0$ and $\sum_i h_i = \infty$.</p>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p> The interesting thing about this gradient descent for nonsmooth functions is that no other algorithm can outperform it without some additional assumptions on the function.</p>
+              <p> For any algorithm that only considers the values and gradients of the function $f$, after $T$ iterations, there is a function for which 
+              \[
+              \min_{0 \le i < T}f(x_i) - f(x_*) \ge \frac{C}{\sqrt{T}}
+              \]
+             for some constant $C$.
+              </p>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p> Can nonuniform step sizes help if the function $f$ is assumed to be smooth? </p>
+              <p> Remember that if $f$ is $L$-smooth and convex, then gradient descent with constant step sizes $\frac{1}{L}$ will satisfy </p>
+              <div style="border:2px solid #93a1a1; border-radius:14px; padding-left:14px; padding-right:14px; background:rgba(238,232,213,0.45); display:inline-block;">
+                  <p><b>Theorem (Convergence Rate for Convex Functions)</b></p>
+                  <p>
+                    Suppose that $f : \R^n \rightarrow \R$ is convex and $L$-smooth, and it has a minimizer $x^*$. If $x^{(0)}, x^{(1)}, x^{(2)}, \dots$ are produced by gradient descent with $h = \frac{1}{L}$, then
+                    \[
+                        f(x^{(n)}) - f(x^*) \le \frac{L\|x^{(0)} - x^*\|^2}{2n} \quad \text{for all } n \ge 1.
+                    \]
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Nonuniform Step Sizes</h3>
+              <p> Which of these seems like the shape of the best step size schedule? </p>
+              <div style="display:grid; grid-template-columns:240px 240px; gap:6px 16px; margin:0 auto; justify-content:center;">
+              <div style="text-align:center;">
+              <img src="images/gd_stepsize_decreasing.svg" style="width:240px; max-width:none; height:auto; margin:0;" alt="Bar chart of decreasing step sizes over 15 steps, drawn to the same scale as the other three: bars shrinking from 1.9/L to 0.1/L." />
+              <p style="font-size:20px; margin:0;">(A)</p>
+              </div>
+              <div style="text-align:center;">
+              <img src="images/gd_stepsize_increasing.svg" style="width:240px; max-width:none; height:auto; margin:0;" alt="Bar chart of increasing step sizes over 15 steps, drawn to the same scale as the other three: bars growing from 0.1/L to 1.9/L." />
+              <p style="font-size:20px; margin:0;">(B)</p>
+              </div>
+              <div style="text-align:center;">
+              <img src="images/gd_stepsize_constant.svg" style="width:240px; max-width:none; height:auto; margin:0;" alt="Bar chart of constant step sizes over 15 steps, drawn to the same scale as the other three: all bars equal to 1/L." />
+              <p style="font-size:20px; margin:0;">(C)</p>
+              </div>
+              <div style="text-align:center;">
+              <img src="images/gd_stepsize_optimized.svg" style="width:240px; max-width:none; height:auto; margin:0;" alt="Bar chart of optimized step sizes over 15 steps, drawn to the same scale as the other three: a fractal pattern of mostly moderate steps with a few long steps of about 4.2/L, 10.6/L and 3.6/L." />
+              <p style="font-size:20px; margin:0;">(D) <span class=fragment>Best</span></p>
+              </div>
+              </div>
+          </section>
+      </section>
+
+      <!-- ===================== Nesterov momentum ===================== -->
+      <section>
+          <section>
+              <h2>Beyond Gradient Descent</h2>
+          </section>
+          <section>
+              <h2>Beyond Gradient Descent</h2>
+              <p> A <b>first-order method</b> is an algorithm for minimizing a function $f$ using only evaluations of the function and its gradients <b>without considering how those quantities are computed</b>.</p>
+              <p>Complicated loss functions such as those for training neural networks may as well be black boxes; we can't expect to understand their structure.</p>
+          </section>
+          <section>
+              <h3>Nesterov Momentum</h3>
+              <p> For convex $L$-smooth $f$, gradient descent with $h = \frac{1}{L}$ has $f(x^{(n)}) - f(x^*) \le \frac{L\|x^{(0)} - x^*\|^2}{2 \textbf{n}}$.</p>
+              <p> Can a method that only uses gradients converge faster?</p>
+              <p class=fragment> <b>Nesterov's method</b> introduces a <b>momentum term</b>.</p>
+              <div class=fragment>
+              <p> Start with $y^{(0)} = x^{(0)}$, and for $i = 0, 1, 2, \dots$
+                \[
+                    x^{(i+1)} = y^{(i)} - \frac{1}{L}\nabla f(y^{(i)}),
+                \]
+              </p>
+              <p>
+                \[
+                    y^{(i+1)} = x^{(i+1)} + \frac{t_i - 1}{t_{i+1}}\left(x^{(i+1)} - x^{(i)}\right).
+                \]
+              </p>
+              </div>
+          </section>
+          <section>
+              <h3>Nesterov Momentum</h3>
+              <div class="theorem-box">
+                  <p><b>Theorem (Nesterov)</b></p>
+                  <p>
+                    Suppose that $f : \R^n \rightarrow \R$ is convex and $L$-smooth, and it has a minimizer $x^*$. If $x^{(0)}, x^{(1)}, x^{(2)}, \dots$ are produced by Nesterov's method, then
+                    \[
+                        f(x^{(k)}) - f(x^*) \le \frac{2L\|x^{(0)} - x^*\|^2}{(k+1)^2} \quad \text{for all } k \ge 1.
+                    \]
+                  </p>
+              </div>
+              <p> The proof is quite similar to what we discussed in the class, but using a more complicated telescoping sum. </p>
+          </section>
+          <section>
+              <h3>Adagrad and Adam</h3>
+              <p> What if we don't know the smoothness/Lipschitz parameters? </p>
+              <p> We would like algorithms that are adaptive and adjust the step sizes <b>based on the values of seen gradients</b>.</p>
+              <p> There are a few methods that try to do this:</p>
+              <ul>
+                  <li> Backtracking line search </li>
+                  <li> Adagrad/Adam/RMSProp </li>
+                  <li> Polyak stepsizes </li>
+              </ul>
+              <p class=fragment> Roughly, these methods all try to make the steps smaller if the gradients are larger. </p>
+          </section>
+          <section>
+              <h3>Stochastic Gradient Descent</h3>
+              <p> <b>Randomness</b> can sometimes help make algorithms faster, either by making gradient computations faster, or by helping to escape local minima. </p>
+              <p> The basic stochastic gradient descent algorithm minimizes a function $f$ which is itself the sum of a number of simpler functions
+              \[
+                  f(x) = \sum_{i=1}^D g_i(x).
+              \]
+              Where maybe each function describes how one datapoint affects the final loss.
+              </p>
+              <p class=fragment> Computing $\nabla f(x)$ would require computing $D$ smaller gradients, which might take a long time. Instead, pick a random $i$ and use $\nabla g_i(x)$ to make the update.
+              </p>
+
+          </section>
+          <section>
+              <h3>Large Stepsizes and Edge of Stability</h3>
+              <p> We saw that if a function has a large hessian, then large step sizes can cause the iterates to fail to converge. But what if we want to find a local minimizer with a small hessian?</p>
+              <p> A smaller hessian means that the local minimizer is `more stable', and small perturbation will keep the solution's objective small. </p>
+              <p> So some people use stepsizes that are larger than expected by the theory to select for these kinds of local minima.</p>
+              <p> This approach is sometimes called the `edge of stability'.</p>
+          </section>
+          <section>
+              <h3>Conclusions</h3>
+              <p>General black-box minimization algorithms have taken over the world, but in many cases, we don't really understand why they work as well as they do (or when they might stop working).</p>
+          </section>
+      </section>
+
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/reveal.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/plugin/math.min.js"></script>
+    <script>
+        Reveal.initialize({
+            history: true,
+            transition: 'linear',
+            mathjax2: {
+                config: 'TeX-AMS_HTML-full',
+                TeX: {
+                    Macros: {
+                        R: '\\mathbb{R}',
+                        Z: '\\mathbb{Z}',
+                        set: [ '\\left\\{#1 \\; ; \\; #2\\right\\}', 2 ],
+                        SO: '\\text{SO}',
+                        tr: '\\text{tr}',
+                        conv: '\\text{conv}',
+                    }
+                }
+            },
+            // There are three typesetters available
+            // RevealMath.MathJax2 (default)
+            // RevealMath.MathJax3
+            // RevealMath.KaTeX
+            //
+            // More info at https://revealjs.com/math/
+            plugins: [ RevealMath.MathJax2 ]
+        });
+    </script>
+</body>
+</html>

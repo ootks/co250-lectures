@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 132" width="290" height="132" font-family="Georgia, serif">
+  <clipPath id="clip32"><rect x="14" y="14" width="260" height="110"/></clipPath>
+  <line x1="14" y1="124.0" x2="274" y2="124.0" stroke="#586e75" stroke-width="2"/>
+  <polygon points="282,124.0 274,119.0 274,129.0" fill="#586e75"/>
+  <line x1="27.3" y1="124" x2="27.3" y2="14" stroke="#586e75" stroke-width="2"/>
+  <polygon points="27.3,6 22.3,14 32.3,14" fill="#586e75"/>
+  <!-- Each rect is one step. Change height to resize it; the bar grows up from the axis. -->
+  <g transform="translate(0 124.0) scale(1 -10.0000)" fill="#268bd2" fill-opacity="0.85">
+    <rect x="21.5" y="0" width="11.7" height="4.70"/>
+    <rect x="38.2" y="0" width="11.7" height="5.71"/>
+    <rect x="54.8" y="0" width="11.7" height="4.92"/>
+    <rect x="71.5" y="0" width="11.7" height="4.70"/>
+    <rect x="88.2" y="0" width="11.7" height="8.02"/>
+    <rect x="104.8" y="0" width="11.7" height="4.70"/>
+    <rect x="121.5" y="0" width="11.7" height="5.71"/>
+    <rect x="138.2" y="0" width="11.7" height="4.92"/>
+    <rect x="154.8" y="0" width="11.7" height="4.70"/>
+    <rect x="171.5" y="0" width="11.7" height="10.63"/>
+    <rect x="188.2" y="0" width="11.7" height="4.70"/>
+    <rect x="204.8" y="0" width="11.7" height="5.40"/>
+    <rect x="221.5" y="0" width="11.7" height="4.70"/>
+    <rect x="238.2" y="0" width="11.7" height="7.27"/>
+    <rect x="254.8" y="0" width="11.7" height="4.80"/>
+  </g>
+  
+</svg>

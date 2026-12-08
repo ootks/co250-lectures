@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 364" width="620" height="364" font-family="Georgia, serif">
+  <clipPath id="clip29"><rect x="40" y="36" width="250" height="100"/></clipPath>
+  <line x1="40" y1="136.0" x2="290" y2="136.0" stroke="#586e75" stroke-width="2"/>
+  <polygon points="298,136.0 290,131.0 290,141.0" fill="#586e75"/>
+  <text x="296" y="156.0" text-anchor="middle" font-size="17" font-style="italic" fill="#586e75">i</text>
+  <line x1="52.8" y1="136" x2="52.8" y2="36" stroke="#586e75" stroke-width="2"/>
+  <polygon points="52.8,28 47.8,36 57.8,36" fill="#586e75"/>
+  <rect x="47.2" y="118.7" width="11.2" height="17.3" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="63.2" y="119.9" width="11.2" height="16.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="79.3" y="121.1" width="11.2" height="14.9" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="95.3" y="122.2" width="11.2" height="13.8" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="111.3" y="123.4" width="11.2" height="12.6" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="127.3" y="124.6" width="11.2" height="11.4" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="143.4" y="125.7" width="11.2" height="10.3" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="159.4" y="126.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="175.4" y="128.1" width="11.2" height="7.9" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="191.4" y="129.2" width="11.2" height="6.8" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="207.5" y="130.4" width="11.2" height="5.6" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="223.5" y="131.6" width="11.2" height="4.4" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="239.5" y="132.8" width="11.2" height="3.2" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="255.5" y="133.9" width="11.2" height="2.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="271.6" y="135.1" width="11.2" height="0.9" fill="#268bd2" fill-opacity="0.85"/>
+  <line x1="40.0" y1="117.8" x2="290.0" y2="117.8" stroke="#dc322f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4" clip-path="url(#clip29)"/>
+  <text x="30.0" y="122.8" text-anchor="end" font-size="15" fill="#dc322f">2</text>
+  <clipPath id="clip30"><rect x="350" y="36" width="250" height="100"/></clipPath>
+  <line x1="350" y1="136.0" x2="600" y2="136.0" stroke="#586e75" stroke-width="2"/>
+  <polygon points="608,136.0 600,131.0 600,141.0" fill="#586e75"/>
+  <text x="606" y="156.0" text-anchor="middle" font-size="17" font-style="italic" fill="#586e75">i</text>
+  <line x1="362.8" y1="136" x2="362.8" y2="36" stroke="#586e75" stroke-width="2"/>
+  <polygon points="362.8,28 357.8,36 367.8,36" fill="#586e75"/>
+  <rect x="357.2" y="135.1" width="11.2" height="0.9" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="373.2" y="133.9" width="11.2" height="2.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="389.3" y="132.8" width="11.2" height="3.2" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="405.3" y="131.6" width="11.2" height="4.4" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="421.3" y="130.4" width="11.2" height="5.6" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="437.3" y="129.2" width="11.2" height="6.8" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="453.4" y="128.1" width="11.2" height="7.9" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="469.4" y="126.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="485.4" y="125.7" width="11.2" height="10.3" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="501.4" y="124.6" width="11.2" height="11.4" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="517.5" y="123.4" width="11.2" height="12.6" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="533.5" y="122.2" width="11.2" height="13.8" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="549.5" y="121.1" width="11.2" height="14.9" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="565.5" y="119.9" width="11.2" height="16.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="581.6" y="118.7" width="11.2" height="17.3" fill="#268bd2" fill-opacity="0.85"/>
+  <line x1="350.0" y1="117.8" x2="600.0" y2="117.8" stroke="#dc322f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4" clip-path="url(#clip30)"/>
+  <text x="340.0" y="122.8" text-anchor="end" font-size="15" fill="#dc322f">2</text>
+  <clipPath id="clip31"><rect x="40" y="206" width="250" height="100"/></clipPath>
+  <line x1="40" y1="306.0" x2="290" y2="306.0" stroke="#586e75" stroke-width="2"/>
+  <polygon points="298,306.0 290,301.0 290,311.0" fill="#586e75"/>
+  <text x="296" y="326.0" text-anchor="middle" font-size="17" font-style="italic" fill="#586e75">i</text>
+  <line x1="52.8" y1="306" x2="52.8" y2="206" stroke="#586e75" stroke-width="2"/>
+  <polygon points="52.8,198 47.8,206 57.8,206" fill="#586e75"/>
+  <rect x="47.2" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="63.2" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="79.3" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="95.3" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="111.3" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="127.3" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="143.4" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="159.4" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="175.4" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="191.4" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="207.5" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="223.5" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="239.5" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="255.5" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <rect x="271.6" y="296.9" width="11.2" height="9.1" fill="#268bd2" fill-opacity="0.85"/>
+  <line x1="40.0" y1="287.8" x2="290.0" y2="287.8" stroke="#dc322f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4" clip-path="url(#clip31)"/>
+  <text x="30.0" y="292.8" text-anchor="end" font-size="15" fill="#dc322f">2</text>
+  <clipPath id="clip32"><rect x="350" y="206" width="250" height="100"/></clipPath>
+  <line x1="350" y1="306.0" x2="600" y2="306.0" stroke="#586e75" stroke-width="2"/>
+  <polygon points="608,306.0 600,301.0 600,311.0" fill="#586e75"/>
+  <text x="606" y="326.0" text-anchor="middle" font-size="17" font-style="italic" fill="#586e75">i</text>
+  <line x1="362.8" y1="306" x2="362.8" y2="206" stroke="#586e75" stroke-width="2"/>
+  <polygon points="362.8,198 357.8,206 367.8,206" fill="#586e75"/>
+  <rect x="357.2" y="293.1" width="11.2" height="12.9" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="373.2" y="285.4" width="11.2" height="20.6" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="389.3" y="291.4" width="11.2" height="14.6" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="405.3" y="293.1" width="11.2" height="12.9" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="421.3" y="268.0" width="11.2" height="38.0" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="437.3" y="293.1" width="11.2" height="12.9" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="453.4" y="285.4" width="11.2" height="20.6" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="469.4" y="291.4" width="11.2" height="14.6" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="485.4" y="293.1" width="11.2" height="12.9" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="501.4" y="209.3" width="11.2" height="96.7" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="517.5" y="293.1" width="11.2" height="12.9" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="533.5" y="287.8" width="11.2" height="18.2" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="549.5" y="293.1" width="11.2" height="12.9" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="565.5" y="273.7" width="11.2" height="32.3" fill="#cb4b16" fill-opacity="0.85"/>
+  <rect x="581.6" y="292.4" width="11.2" height="13.6" fill="#cb4b16" fill-opacity="0.85"/>
+  <line x1="350.0" y1="287.8" x2="600.0" y2="287.8" stroke="#dc322f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4" clip-path="url(#clip32)"/>
+  <text x="340.0" y="292.8" text-anchor="end" font-size="15" fill="#dc322f">2</text>
+  <text x="165" y="24" text-anchor="middle" font-size="18" fill="#586e75">decreasing</text>
+  <text x="475" y="24" text-anchor="middle" font-size="18" fill="#586e75">increasing</text>
+  <text x="165" y="194" text-anchor="middle" font-size="18" fill="#586e75">constant</text>
+  <text x="475" y="194" text-anchor="middle" font-size="18" fill="#586e75">optimized (OBS-F)</text>
+  <text x="310" y="352" text-anchor="middle" font-size="16" fill="#586e75">step size <tspan font-style="italic">h</tspan><tspan dy="4" font-size="70%"><tspan font-style="italic">i</tspan></tspan><tspan dy="-4" dx="5">in multiples of 1/</tspan><tspan font-style="italic">L</tspan>; dashed line at 2/<tspan font-style="italic">L</tspan></text>
+</svg>
